@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="500" viewBox="0 0 840 500" role="img" aria-labelledby="titel beschreibung">
+  <title id="titel">Architektur von Containern</title>
+  <desc id="beschreibung">Zwei Container mit jeweils einer Anwendung und ihren Abhängigkeiten teilen den Betriebssystemkern eines Hosts. Die Container-Laufzeit verwaltet die Container auf diesem Host.</desc>
+  <rect width="840" height="500" rx="18" fill="#f3f6fa"/>
+  <text x="420" y="46" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" font-weight="bold" fill="#17283c">Container</text>
+
+  <rect x="55" y="75" width="350" height="195" rx="14" fill="#ffffff" stroke="#087b64" stroke-width="3"/>
+  <text x="230" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#075a4b">Container 1</text>
+  <rect x="78" y="127" width="304" height="55" rx="8" fill="#d4f4e9"/>
+  <text x="230" y="161" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#17283c">Anwendung A</text>
+  <rect x="78" y="195" width="304" height="50" rx="8" fill="#b9e8d8"/>
+  <text x="230" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#17283c">Abhängigkeiten</text>
+
+  <rect x="435" y="75" width="350" height="195" rx="14" fill="#ffffff" stroke="#087b64" stroke-width="3"/>
+  <text x="610" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#075a4b">Container 2</text>
+  <rect x="458" y="127" width="304" height="55" rx="8" fill="#d4f4e9"/>
+  <text x="610" y="161" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#17283c">Anwendung B</text>
+  <rect x="458" y="195" width="304" height="50" rx="8" fill="#b9e8d8"/>
+  <text x="610" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#17283c">Abhängigkeiten</text>
+
+  <rect x="55" y="289" width="730" height="105" rx="10" fill="#08745e"/>
+  <text x="420" y="323" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="bold" fill="#ffffff">Hostbetriebssystem mit gemeinsamem Kern</text>
+  <rect x="155" y="339" width="530" height="39" rx="7" fill="#e1f7ef"/>
+  <text x="420" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#17382f">Container-Laufzeit verwaltet die Container</text>
+  <rect x="55" y="411" width="730" height="54" rx="10" fill="#34485e"/>
+  <text x="420" y="445" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="bold" fill="#ffffff">Physische Hardware oder virtuelle Maschine</text>
+</svg>

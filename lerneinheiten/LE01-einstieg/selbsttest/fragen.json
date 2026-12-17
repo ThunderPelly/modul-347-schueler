@@ -1,0 +1,44 @@
+{
+  "titel": "LE 01 – Selbsttest: Container und virtuelle Maschinen",
+  "fragen": [
+    {
+      "id": "betriebssystemkern",
+      "typ": "single",
+      "text": "Wie unterscheiden sich Container und virtuelle Maschinen beim Betriebssystemkern?",
+      "optionen": [
+        { "id": "a", "text": "Jeder Container benötigt immer einen eigenen Gastkern." },
+        { "id": "b", "text": "Container teilen den Kern ihres Hosts; eine VM hat normalerweise einen eigenen Gastkern." },
+        { "id": "c", "text": "VMs und Container haben grundsätzlich keinen Betriebssystemkern." }
+      ],
+      "loesungBase64": "WyJiIl0=",
+      "erklaerung": "Container nutzen den Kern ihres Hosts. Eine VM führt dagegen normalerweise ein Gastbetriebssystem mit eigenem Kern aus.",
+      "tipp": "Überlege, ob ein Gastbetriebssystem innerhalb der jeweiligen Umgebung benötigt wird."
+    },
+    {
+      "id": "betrieb-und-sicherheit",
+      "typ": "single",
+      "text": "Welche Aussage über Ressourcen und Sicherheit trifft zu?",
+      "optionen": [
+        { "id": "a", "text": "Container sind immer sicher und müssen nicht aktualisiert werden." },
+        { "id": "b", "text": "Container haben häufig weniger Overhead; beide Ansätze müssen abgesichert und gepflegt werden." },
+        { "id": "c", "text": "Virtuelle Maschinen benötigen grundsätzlich keine Ressourcen für ihr Gastbetriebssystem." }
+      ],
+      "loesungBase64": "WyJiIl0=",
+      "erklaerung": "Container benötigen häufig weniger zusätzliche Ressourcen, aber das hängt vom Einsatz ab. Sowohl Container- als auch VM-Umgebungen müssen gepflegt und abgesichert werden.",
+      "tipp": "Achte auf Wörter wie «immer» und «grundsätzlich»."
+    },
+    {
+      "id": "anforderungen",
+      "typ": "single",
+      "text": "Ein Team verlangt, dass gespeicherte Anfragen nach einem Neustart noch vorhanden sind. Was ist das?",
+      "optionen": [
+        { "id": "a", "text": "Ein bereits festgelegtes Budget." },
+        { "id": "b", "text": "Der Nachweis, dass Container immer sicher sind." },
+        { "id": "c", "text": "Eine Anforderung an die Datenhaltung des Dienstes." }
+      ],
+      "loesungBase64": "WyJjIl0=",
+      "erklaerung": "Die Vorgabe beschreibt eine Anforderung an die Datenhaltung. Welche technische Lösung geeignet ist, muss separat geklärt werden.",
+      "tipp": "Frage dich, was nach einem Neustart mit den Daten geschehen soll."
+    }
+  ]
+}

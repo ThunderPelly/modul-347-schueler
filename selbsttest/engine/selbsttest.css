@@ -1,0 +1,91 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #17283c;
+  background: #f2f5f9;
+  line-height: 1.55;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+h1 { line-height: 1.2; }
+
+.intro, fieldset, .ergebnis {
+  background: #fff;
+  border: 1px solid #d5dee9;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin: 1rem 0;
+}
+
+fieldset { min-width: 0; }
+
+legend {
+  font-weight: 700;
+  padding: 0 .4rem;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  margin: .55rem 0;
+  padding: .5rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.option:hover { background: #f2f5f9; }
+
+input { margin-top: .35rem; }
+
+button {
+  font: inherit;
+  padding: .65rem 1rem;
+  border-radius: 7px;
+  border: 1px solid #245e91;
+  color: #fff;
+  background: #245e91;
+  cursor: pointer;
+}
+
+button:hover { background: #19486f; }
+
+button[type="reset"] {
+  color: #245e91;
+  background: #fff;
+}
+
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible {
+  outline: 3px solid #e39b16;
+  outline-offset: 3px;
+}
+
+.aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.25rem;
+}
+
+.feedback {
+  border-left: 4px solid #6b7787;
+  padding: .5rem .75rem;
+  margin-top: 1rem;
+  background: #f2f5f9;
+}
+
+.feedback.richtig { border-color: #08785d; background: #e6f5ee; }
+.feedback.falsch { border-color: #b43e36; background: #fff0ee; }
+.feedback p { margin: .25rem 0; }
+.fehler { color: #9c2922; font-weight: 700; }
+details { margin-top: .75rem; }
+summary { cursor: pointer; color: #194e80; }
