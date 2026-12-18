@@ -1,0 +1,57 @@
+{
+  "titel": "LE 03 – Selbsttest: Architektur (Monolith und Microservices)",
+  "fragen": [
+    {
+      "id": "monolith-merkmal",
+      "typ": "single",
+      "text": "Was kennzeichnet eine monolithische Anwendung?",
+      "optionen": [
+        { "id": "a", "text": "Alle Funktionen sind in einer gemeinsamen Codebasis gebündelt und werden als ein Paket ausgerollt." },
+        { "id": "b", "text": "Jede einzelne Funktion läuft zwingend auf einem eigenen physischen Server." },
+        { "id": "c", "text": "Monolithische Anwendungen können grundsätzlich nicht in Containern betrieben werden." }
+      ],
+      "loesungBase64": "WyJhIl0=",
+      "erklaerung": "Bei einem Monolithen sind Benutzeroberfläche, Logik und Datenzugriff in einer Einheit gebündelt. Auch ein Monolith kann problemlos in einem Container betrieben werden.",
+      "tipp": "Überlege, was bei einer kleinen Code-Änderung neu gebaut und ausgerollt werden muss."
+    },
+    {
+      "id": "microservices-vorteil",
+      "typ": "single",
+      "text": "Wann spielt eine Microservice-Architektur ihre Stärken besonders aus?",
+      "optionen": [
+        { "id": "a", "text": "Wenn einzelne stark belastete Dienste unabhängig skaliert und von mehreren Teams weiterentwickelt werden sollen." },
+        { "id": "b", "text": "Wenn ein kleines Team mit minimalem Budget eine einfache Anwendung ohne Betriebsaufwand sucht." },
+        { "id": "c", "text": "Wenn jegliche Netzwerkkommunikation zwischen Programmteilen vermieden werden soll." }
+      ],
+      "loesungBase64": "WyJhIl0=",
+      "erklaerung": "Microservices erlauben unabhängige Skalierung und Teamarbeit, erzeugen dafür aber zusätzlichen Netzwerk- und Betriebsaufwand.",
+      "tipp": "Denke an den Vergleich zwischen dem kleinen Support-Tool und der grossen Ticket-Plattform."
+    },
+    {
+      "id": "container-komposition",
+      "typ": "single",
+      "text": "Warum trennt man bei einer Container-Komposition meist Web-App und Datenbank in zwei separate Container?",
+      "optionen": [
+        { "id": "a", "text": "Damit beide unabhängig aktualisiert, neu gestartet und konfiguriert werden können." },
+        { "id": "b", "text": "Weil Docker pro Host immer nur genau einen Prozess ausführen darf." },
+        { "id": "c", "text": "Weil Datenbanken in Containern nur funktionieren, wenn kein Webserver auf demselben Host läuft." }
+      ],
+      "loesungBase64": "WyJhIl0=",
+      "erklaerung": "Das Prinzip «Ein Hauptprozess pro Container» erleichtert Updates, Fehlersuche und die Trennung von zustandsloser App und dauerhafter Datenhaltung.",
+      "tipp": "Überlege, was passiert, wenn du nur die Web-App aktualisieren möchtest, ohne die Datenbank zu stoppen."
+    },
+    {
+      "id": "architektur-sicherheit",
+      "typ": "multiple",
+      "text": "Welche Aussagen zu einer mehrteiligen Container-Architektur treffen zu? (Mehrere Antworten möglich)",
+      "optionen": [
+        { "id": "a", "text": "Eine Datenbank sollte im internen Netz laufen und nicht direkt aus dem Internet erreichbar sein." },
+        { "id": "b", "text": "Microservices reduzieren den Aufwand für Monitoring und Fehlersuche gegenüber einem Monolithen." },
+        { "id": "c", "text": "Dienste einer Microservice-Architektur kommunizieren über definierte Schnittstellen wie HTTP/REST-APIs." }
+      ],
+      "loesungBase64": "WyJhIiwiYyJd",
+      "erklaerung": "Datenbanken gehören ins interne Netz ohne direkten Aussenzugriff, und Microservices nutzen definierte APIs. Der Aufwand für Monitoring und Fehlersuche steigt bei Microservices allerdings eher an.",
+      "tipp": "Prüfe, ob viele verteilte Dienste die Fehlersuche einfacher oder komplexer machen."
+    }
+  ]
+}
