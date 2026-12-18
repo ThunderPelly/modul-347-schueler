@@ -1,3 +1,9 @@
+---
+title: "LE 01 – Einstieg: Aufgaben"
+parent: LE 01 – Einstieg
+nav_order: 2
+---
+
 # LE 01 – Einstieg: Aufgaben
 
 ## Lernziele

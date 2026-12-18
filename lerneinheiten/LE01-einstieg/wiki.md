@@ -1,3 +1,9 @@
+---
+title: "LE 01 – Einstieg: Wiki"
+parent: LE 01 – Einstieg
+nav_order: 1
+---
+
 # LE 01 – Einstieg: Wiki
 
 ## Lernziele

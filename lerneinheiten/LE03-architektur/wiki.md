@@ -1,3 +1,9 @@
+---
+title: "LE 03 – Architektur: Wiki"
+parent: LE 03 – Architektur
+nav_order: 1
+---
+
 # LE 03 – Architektur: Wiki
 
 ## Lernziele

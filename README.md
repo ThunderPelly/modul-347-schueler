@@ -2,6 +2,8 @@
 
 In diesem Modul lernst du, wie Anwendungen mit Containern bereitgestellt und betrieben werden. Du vergleichst Container mit virtuellen Maschinen und entwickelst schrittweise eine Lösung für einen Dienst.
 
+Die Lernmaterialien gibt es auch als [Webseite mit Navigation](https://thunderpelly.github.io/modul-347-schueler/).
+
 ## Das lernst du
 
 - Container und virtuelle Maschinen unterscheiden und passende Einsatzmöglichkeiten beurteilen.

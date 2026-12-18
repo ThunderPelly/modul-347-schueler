@@ -1,3 +1,9 @@
+---
+title: "LE 02 – Container-Grundlagen: Aufgaben"
+parent: LE 02 – Container-Grundlagen
+nav_order: 2
+---
+
 # LE 02 – Container-Grundlagen: Aufgaben
 
 **Zeitbedarf:** ca. 55 Minuten (Aufgabe 1: 15 Min., Aufgabe 2: 25 Min., Aufgabe 3: 15 Min.)  

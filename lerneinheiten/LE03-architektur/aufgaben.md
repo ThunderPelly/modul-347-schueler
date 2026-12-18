@@ -1,3 +1,9 @@
+---
+title: "LE 03 – Architektur: Aufgaben"
+parent: LE 03 – Architektur
+nav_order: 2
+---
+
 # LE 03 – Architektur: Aufgaben
 
 ## Lernziele

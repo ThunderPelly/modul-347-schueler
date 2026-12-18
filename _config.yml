@@ -1,3 +1,14 @@
 remote_theme: just-the-docs/just-the-docs
 title: Modul 347 - Schüler
 description: Lernmaterialien für Modul 347
+url: https://thunderpelly.github.io
+baseurl: /modul-347-schueler
+permalink: pretty
+plugins:
+  - jekyll-remote-theme
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+exclude:
+  - README.md
+  - lerneinheiten/README.md
