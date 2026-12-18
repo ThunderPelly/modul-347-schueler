@@ -24,16 +24,20 @@ Bei einer **Microservice-Architektur** wird eine Anwendung in mehrere kleine, fa
 
 ### Vergleich im Überblick
 
-| Merkmal | Monolith | Microservices |
-|---|---|---|
-| **Aufbau** | Eine gemeinsame Codebasis und Bereitstellungseinheit | Mehrere unabhängige, fachlich getrennte Dienste |
-| **Skalierung** | Nur die gesamte Anwendung als Ganzes skalierbar | Einzelne Dienste lassen sich gezielt vervielfachen |
-| **Änderungen & Updates** | Gesamtes Paket neu bauen und ausrollen | Einzelne Dienste unabhängig aktualisierbar |
-| **Betrieb & Komplexität** | Zu Beginn einfach, bei Wachstum schwerfällig | Von Anfang an höherer Aufwand für Netzwerke, Tests und Betrieb |
+| Merkmal                   | Monolith                                             | Microservices                                                  |
+| ------------------------- | ---------------------------------------------------- | -------------------------------------------------------------- |
+| **Aufbau**                | Eine gemeinsame Codebasis und Bereitstellungseinheit | Mehrere unabhängige, fachlich getrennte Dienste                |
+| **Skalierung**            | Nur die gesamte Anwendung als Ganzes skalierbar      | Einzelne Dienste lassen sich gezielt vervielfachen             |
+| **Änderungen & Updates**  | Gesamtes Paket neu bauen und ausrollen               | Einzelne Dienste unabhängig aktualisierbar                     |
+| **Betrieb & Komplexität** | Zu Beginn einfach, bei Wachstum schwerfällig         | Von Anfang an höherer Aufwand für Netzwerke, Tests und Betrieb |
+
+![width:820](./bilder/monolith-vs-microservices.svg)
 
 ### Container-Komposition: Ein Container pro Aufgabe
 
 Auch wenn eine Anwendung nicht aus dutzenden Microservices besteht, gilt in der Containerwelt das Prinzip **«Ein Hauptprozess pro Container»**: Webserver, Anwendungslogik und Datenbank laufen meist in getrennten Containern, damit sie unabhängig aktualisiert, neu gestartet und konfiguriert werden können.
+
+![width:820](./bilder/container-komposition.svg)
 
 ## Beispiel
 
