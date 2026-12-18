@@ -13,6 +13,15 @@
     return typeof wert === "string" && wert.trim().length > 0;
   }
 
+  function mischen(liste) {
+    const kopie = [...liste];
+    for (let i = kopie.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [kopie[i], kopie[j]] = [kopie[j], kopie[i]];
+    }
+    return kopie;
+  }
+
   function validiere(daten) {
     if (!daten || !istText(daten.titel) || !Array.isArray(daten.fragen) || daten.fragen.length === 0) {
       throw new Error("Der Fragensatz benötigt einen Titel und mindestens eine Frage.");
@@ -91,7 +100,7 @@
     hinweis.textContent = frage.typ === "multiple" ? "Mehrere Antworten sind möglich." : "Wähle eine Antwort.";
     gruppe.append(hinweis);
 
-    frage.optionen.forEach((option) => {
+    mischen(frage.optionen).forEach((option) => {
       const beschriftung = document.createElement("label");
       beschriftung.className = "option";
       const eingabe = document.createElement("input");
@@ -169,7 +178,16 @@
     });
   }
 
-  formular.addEventListener("change", auswertungVerbergen);
+  formular.addEventListener("change", (ereignis) => {
+    ergebnis.hidden = true;
+    const betroffeneGruppe = ereignis.target.closest("fieldset");
+    const eintrag = rueckmeldungen.find(({ gruppe }) => gruppe === betroffeneGruppe);
+    if (eintrag) {
+      eintrag.feedback.hidden = true;
+      eintrag.feedback.replaceChildren();
+    }
+  });
+
   formular.addEventListener("reset", () => {
     auswertungVerbergen();
     formular.querySelectorAll("details").forEach((details) => { details.open = false; });

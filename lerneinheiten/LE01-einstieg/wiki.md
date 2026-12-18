@@ -14,7 +14,7 @@ Eine **virtuelle Maschine (VM)** stellt einer Anwendung einen virtuellen Rechner
 
 ![Zwei virtuelle Maschinen mit jeweils eigenem Gastbetriebssystem und Kern auf einem Hypervisor.](./bilder/virtuelle-maschinen.svg)
 
-*Beispiel mit einem Typ-1-Hypervisor direkt auf der Hardware. Ein Typ-2-Hypervisor läuft dagegen auf einem Hostbetriebssystem.*
+_Beispiel mit einem Typ-1-Hypervisor direkt auf der Hardware. Ein Typ-2-Hypervisor läuft dagegen auf einem Hostbetriebssystem._
 
 Das eignet sich unter anderem, wenn ein anderes Betriebssystem benötigt wird. Die zusätzliche Betriebssysteminstanz benötigt aber Ressourcen und muss selbst aktualisiert und verwaltet werden.
 
@@ -24,41 +24,38 @@ Ein **Container** ist eine isoliert ausgeführte Umgebung für eine Anwendung un
 
 ![Zwei Container mit Anwendungen und Abhängigkeiten teilen den Kern des Hostbetriebssystems.](./bilder/container.svg)
 
-*Der Container-Host kann selbst eine virtuelle Maschine sein. Die Laufzeit verwaltet die Container auf diesem Host.*
+_Der Container-Host kann selbst eine virtuelle Maschine sein. Die Laufzeit verwaltet die Container auf diesem Host._
 
 Das erleichtert es, eine Anwendung mit ihren Abhängigkeiten reproduzierbar bereitzustellen. Ein Container ist aber keine vollständige VM: Er benötigt einen kompatiblen Kern und ersetzt weder Sicherheitsmassnahmen noch die Pflege des Hosts.
 
 ## Vergleich als Orientierung
 
-| Merkmal | Virtuelle Maschine | Container |
-|---|---|---|
-| Betriebssystemkern | Eigener Gastkern je VM | Teilt den Kern des Hosts |
-| Isolation | Trennung über virtualisierte Hardware und Hypervisor | Trennung von Prozessen über Funktionen des Host-Betriebssystems |
+| Merkmal              | Virtuelle Maschine                                                                            | Container                                                                           |
+| -------------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Betriebssystemkern   | Eigener Gastkern je VM                                                                        | Teilt den Kern des Hosts                                                            |
+| Isolation            | Trennung über virtualisierte Hardware und Hypervisor                                          | Trennung von Prozessen über Funktionen des Host-Betriebssystems                     |
 | Ressourcen und Start | Ein zusätzliches Gastbetriebssystem benötigt Ressourcen; der Start umfasst dessen Hochfahren. | Häufig weniger Overhead und schnellerer Start, abhängig von Anwendung und Umgebung. |
-| Betrieb | Gastbetriebssysteme müssen zusätzlich verwaltet werden. | Host, Laufzeit und Container-Images müssen aktuell und sicher gehalten werden. |
+| Betrieb              | Gastbetriebssysteme müssen zusätzlich verwaltet werden.                                       | Host, Laufzeit und Container-Images müssen aktuell und sicher gehalten werden.      |
 
 Die tatsächliche Sicherheit, Geschwindigkeit und Ressourcennutzung hängen von Konfiguration und Einsatz ab. Starke Isolation entsteht nicht automatisch: Beide Ansätze müssen sorgfältig betrieben werden. Auf Windows oder macOS können Linux-Container über eine Linux-VM laufen; innerhalb dieser VM teilen sie weiterhin den Linux-Kern.
 
 ## Beispiel
 
-Ein Team entwickelt eine kleine Bildverarbeitung. Auf Entwicklungsrechnern sind unterschiedliche Versionen einer benötigten Bibliothek installiert. Das Team kann die Anwendung und ihre Abhängigkeiten in einem Container-Image bündeln und so die Ausführung vereinheitlichen. Damit ist noch nicht entschieden, wie der Dienst gegen unberechtigten Zugriff geschützt oder wie seine Daten gesichert werden.
+Ein Team entwickelt eine kleine Bildverarbeitung. Auf Entwicklungsrechnern sind unterschiedliche Versionen einer benötigten Bibliothek installiert. Das Team kann die Anwendung und ihre Abhängigkeiten in einem Container-Image bündeln und so die Ausführung vereinheitlichen. Damit ist noch nicht entschieden, wie der Dienst gegen unberechtigten Zugriff geschützt oder wie seine Daten dauerhaft gesichert werden.
 
 ## Anforderungen erfassen
 
 Bevor eine Technologie gewählt wird, sollten die Beteiligten klären, was ein Dienst leisten und unter welchen Bedingungen er betrieben werden soll:
 
 - **Funktionale Anforderungen:** Welche Funktionen benötigen die Nutzenden?
-- **Qualitäts- und Betriebsanforderungen:** Welche Erwartungen gibt es beispielsweise an Zugriffsschutz, Datenhaltung, Verfügbarkeit oder Ressourcen?
+- **Qualitäts- und Betriebsanforderungen:** Welche Erwartungen gibt es beispielsweise an Zugriffsschutz, Datenhaltung (z. B. ob Daten nach einem Neustart erhalten bleiben), Verfügbarkeit oder Ressourcen?
 - **Rahmenbedingungen:** Welche Geräte, Betriebssysteme, Vorgaben oder Budgets sind gegeben?
 - **Offene Fragen:** Welche Angaben fehlen noch, bevor eine Entscheidung möglich ist?
 
 Anforderungen sollten möglichst konkret und überprüfbar sein. Statt «Der Dienst soll schnell sein» ist eine vereinbarte Antwortzeit für einen definierten Vorgang hilfreicher. Eine solche Zahl darf nicht einfach erfunden werden: Sie muss mit den Beteiligten geklärt werden.
 
-## Selbsttest
-
-Mit dem [Selbsttest zu LE 01](https://thunderpelly.github.io/modul-347-schueler/lerneinheiten/LE01-einstieg/selbsttest/) kannst du dein Wissen zum Abschluss überprüfen, sobald GitHub Pages eingerichtet ist. Alternativ kann die [HTML-Datei](./selbsttest/index.html) über einen lokalen Webserver ausgeführt werden.
-
 ## Weiterführende Quellen
 
-- [Docker: Docker overview](https://docs.docker.com/get-started/docker-overview/)
-- [Red Hat: What is a virtual machine?](https://www.redhat.com/en/topics/virtualization/what-is-a-virtual-machine)
+- [Docker Learn: What is a container?](https://docker.com)
+- [Docker Docs: Docker overview](https://docker.com)
+- [Red Hat: What is a virtual machine?](https://redhat.com)

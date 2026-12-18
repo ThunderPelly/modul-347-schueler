@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="440" viewBox="0 0 880 440" role="img" aria-labelledby="titel beschreibung">
+  <title id="titel">Monolithische Architektur vs. Microservices</title>
+  <desc id="beschreibung">Links eine monolithische Anwendung, bei der Benutzeroberfläche, Ticket-Logik und Benutzerverwaltung in einem gemeinsamen Paket über einer Datenbank liegen. Rechts eine Microservice-Architektur mit getrennten Diensten für Benutzer, Tickets und E-Mails, wobei nur der stark belastete Ticket-Service mehrfach skaliert ist.</desc>
+
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#285c89"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="440" rx="18" fill="#f3f6fa"/>
+  <text x="440" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="bold" fill="#17283c">Monolith vs. Microservices</text>
+
+  <!-- LINKE SEITE: MONOLITH -->
+  <rect x="30" y="64" width="380" height="346" rx="14" fill="#ffffff" stroke="#2466a5" stroke-width="3"/>
+  <text x="220" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#194e80">Monolith</text>
+  <text x="220" y="116" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#526377">Eine gemeinsame Codebasis &amp; Bereitstellung</text>
+
+  <rect x="58" y="132" width="324" height="148" rx="10" fill="#eef5fc" stroke="#2466a5" stroke-width="2"/>
+  <text x="220" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#194e80">Gemeinsame Anwendung</text>
+
+  <rect x="76" y="166" width="288" height="30" rx="6" fill="#dbeafe"/>
+  <text x="220" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#17283c">Benutzeroberfläche (UI)</text>
+
+  <rect x="76" y="202" width="288" height="30" rx="6" fill="#c7ddf4"/>
+  <text x="220" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#17283c">Ticket-Logik</text>
+
+  <rect x="76" y="238" width="288" height="30" rx="6" fill="#b3d1f0"/>
+  <text x="220" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#17283c">Benutzer- &amp; Mail-Funktionen</text>
+
+  <line x1="220" y1="280" x2="220" y2="306" stroke="#285c89" stroke-width="2.5" marker-end="url(#pfeil)"/>
+
+  <rect x="58" y="312" width="324" height="44" rx="8" fill="#285c89"/>
+  <text x="220" y="339" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">Gemeinsame Datenbank</text>
+
+  <text x="220" y="384" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#526377">Skalierung: Nur als Ganzes möglich</text>
+
+  <!-- RECHTE SEITE: MICROSERVICES -->
+  <rect x="440" y="64" width="410" height="346" rx="14" fill="#ffffff" stroke="#2466a5" stroke-width="3"/>
+  <text x="645" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#194e80">Microservices</text>
+  <text x="645" y="116" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#526377">Unabhängige Dienste mit eigenen Schnittstellen</text>
+
+  <!-- Web-Frontend / Gateway -->
+  <rect x="468" y="132" width="354" height="38" rx="8" fill="#dbeafe" stroke="#2466a5" stroke-width="1.5"/>
+  <text x="645" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#17283c">Web-Frontend / API-Gateway</text>
+
+  <!-- Pfeile zu den 3 Services -->
+  <line x1="535" y1="170" x2="515" y2="198" stroke="#285c89" stroke-width="2" marker-end="url(#pfeil)"/>
+  <line x1="645" y1="170" x2="645" y2="198" stroke="#285c89" stroke-width="2" marker-end="url(#pfeil)"/>
+  <line x1="755" y1="170" x2="775" y2="198" stroke="#285c89" stroke-width="2" marker-end="url(#pfeil)"/>
+
+  <!-- Service 1: User -->
+  <rect x="462" y="204" width="106" height="66" rx="8" fill="#c7ddf4"/>
+  <text x="515" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#17283c">User-</text>
+  <text x="515" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#17283c">Service</text>
+  <rect x="462" y="278" width="106" height="34" rx="6" fill="#285c89"/>
+  <text x="515" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">User-DB</text>
+
+  <!-- Service 2: Ticket (mehrfach skaliert!) -->
+  <rect x="598" y="212" width="106" height="66" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="592" y="208" width="106" height="66" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="586" y="204" width="106" height="66" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="639" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#17283c">Ticket-</text>
+  <text x="639" y="247" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#17283c">Service (3×)</text>
+  <text x="639" y="263" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">gezielt skaliert</text>
+  <rect x="586" y="284" width="106" height="34" rx="6" fill="#285c89"/>
+  <text x="639" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">Ticket-DB</text>
+
+  <!-- Service 3: Mail -->
+  <rect x="722" y="204" width="106" height="66" rx="8" fill="#c7ddf4"/>
+  <text x="775" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#17283c">Mail-</text>
+  <text x="775" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#17283c">Service</text>
+  <rect x="722" y="278" width="106" height="34" rx="6" fill="#526377"/>
+  <text x="775" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">SMTP / Queue</text>
+
+  <text x="645" y="384" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#526377">Skalierung: Einzelne Dienste vervielfachbar</text>
+</svg>
