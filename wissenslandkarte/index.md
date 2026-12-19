@@ -1,7 +1,6 @@
 ---
 title: Wissenslandkarte
-parent: Lerneinheiten
-nav_order: 0
+nav_order: 3
 ---
 
 # Wissenslandkarte
@@ -15,7 +14,9 @@ Finde Wiki-Erklärungen nach Thema. Die passenden Lerneinheiten werden automatis
 {% for wiki in wiki_seiten -%}
 {% if wiki.themen -%}
 {% if wiki.themen contains thema.id -%}
+
 - [{{ wiki.title }}]({{ wiki.url | relative_url }})
+
 {% endif -%}
 {% endif -%}
 {% endfor %}

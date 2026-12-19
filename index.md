@@ -2,10 +2,11 @@
 layout: home
 title: Start
 nav_order: 1
+nav_exclude: true
 ---
 
 # Modul 347 – Dienst mit Container anwenden
 
-Hier findest du die Lernmaterialien zu Containern: Grundlagen, Aufgaben und Selbsttests. Die [Modulübersicht]({{ '/lerneinheiten/' | relative_url }}) zeigt den Lernweg, die Lernziele aller 18 Einheiten und welche Materialien bereits verfügbar sind.
+Hier findest du die Lernmaterialien zu Containern: Grundlagen, Aufgaben und Selbsttests. Die [Modullandschaft]({{ '/modullandschaft/' | relative_url }}) zeigt den Lernweg und die Lernziele aller 18 Einheiten.
 
-Starte mit der [Übersicht der Lerneinheiten]({{ '/lerneinheiten/' | relative_url }}) oder wähle eine Einheit in der Navigation.
+Starte mit der [Übersicht der Lerneinheiten]({{ '/lerneinheiten/' | relative_url }}) oder wähle einen der drei Hauptbereiche in der Navigation.
