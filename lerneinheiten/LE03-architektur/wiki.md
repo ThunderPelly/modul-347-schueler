@@ -2,6 +2,12 @@
 title: "LE 03 – Architektur: Wiki"
 parent: LE 03 – Architektur
 nav_order: 1
+themen:
+  - architektur
+  - monolithen-microservices
+  - container-komposition
+  - netzwerk-ports
+  - skalierung
 ---
 
 # LE 03 – Architektur: Wiki

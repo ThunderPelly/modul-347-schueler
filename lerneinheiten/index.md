@@ -9,6 +9,8 @@ has_toc: false
 
 Das Modul führt dich von den Grundlagen bis zur Planung, Umsetzung und Überprüfung einer containerisierten Anwendung. Die Übersicht zeigt, welche Themen und Lernziele zu den einzelnen Lerneinheiten gehören.
 
+[Zur Wissenslandkarte nach Themen]({{ '/lerneinheiten/wissen/' | relative_url }})
+
 LE 01–03 sind verfügbar. Die weiteren Lerneinheiten sind geplant und werden schrittweise ergänzt; ihre Inhalte können sich bei der Ausarbeitung noch ändern.
 
 | Einheit | Thema | Das lernst du | Materialien |

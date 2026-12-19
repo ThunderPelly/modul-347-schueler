@@ -2,6 +2,10 @@
 title: "LE 01 – Einstieg: Wiki"
 parent: LE 01 – Einstieg
 nav_order: 1
+themen:
+  - virtualisierung
+  - anforderungen
+  - container-grundlagen
 ---
 
 # LE 01 – Einstieg: Wiki
