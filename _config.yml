@@ -12,3 +12,5 @@ relative_links:
 exclude:
   - README.md
   - lerneinheiten/README.md
+enable_toc: false
+toc: false
