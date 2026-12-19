@@ -3,6 +3,7 @@ title: LE 02 – Container-Grundlagen
 parent: Lerneinheiten
 nav_order: 2
 has_children: true
+has_toc: false
 ---
 
 # LE 02 – Container-Grundlagen

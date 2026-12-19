@@ -3,6 +3,7 @@ title: LE 01 – Einstieg
 parent: Lerneinheiten
 nav_order: 1
 has_children: true
+has_toc: false
 ---
 
 # LE 01 – Einstieg
