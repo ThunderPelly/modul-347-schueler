@@ -75,4 +75,4 @@ Halte Tabelle, Architekturbegründungen und Skizze (als Foto, Export oder Diagra
 
 ## Selbsttest
 
-Überprüfe zum Abschluss dein Wissen mit dem [Selbsttest zu LE 03](./selbsttest/). Plane dafür etwa fünf Minuten ein. Der Test ist nicht benotet und kann beliebig oft wiederholt werden.
+Überprüfe zum Abschluss dein Wissen mit dem [Selbsttest zu LE 03]({{ '/lerneinheiten/LE03-architektur/selbsttest/' | relative_url }}). Plane dafür etwa fünf Minuten ein. Der Test ist nicht benotet und kann beliebig oft wiederholt werden.

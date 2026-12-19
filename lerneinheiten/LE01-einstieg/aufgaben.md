@@ -73,4 +73,4 @@ Halte Tabelle, Entscheidungen und Anforderungsliste in einem Dokument fest. Reic
 
 ## Selbsttest
 
-Überprüfe zum Abschluss dein Wissen mit dem [Selbsttest zu LE 01](https://github.io). Plane dafür etwa fünf Minuten ein. Der Test ist nicht benotet und kann beliebig oft wiederholt werden.
+Überprüfe zum Abschluss dein Wissen mit dem [Selbsttest zu LE 01]({{ '/lerneinheiten/LE01-einstieg/selbsttest/' | relative_url }}). Plane dafür etwa fünf Minuten ein. Der Test ist nicht benotet und kann beliebig oft wiederholt werden.

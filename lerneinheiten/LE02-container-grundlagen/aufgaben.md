@@ -30,3 +30,7 @@ nav_order: 2
 2. Starte einen neuen Container `mein-web-2` aus demselben Image `nginx:alpine` auf Port `8080`.
 3. Öffne `http://localhost:8080`: Warum erscheint wieder die Standard-Nginx-Seite statt deiner Überschrift? Notiere deine Erklärung in zwei Sätzen.
 4. Räume am Ende deine Umgebung auf: Stoppe und entferne `mein-web-2` und lösche das lokale Image `nginx:alpine`.
+
+## Selbsttest
+
+Überprüfe zum Abschluss dein Wissen mit dem [Selbsttest zu LE 02]({{ '/lerneinheiten/LE02-container-grundlagen/selbsttest/' | relative_url }}). Plane dafür etwa fünf Minuten ein. Der Test ist nicht benotet und kann beliebig oft wiederholt werden.
