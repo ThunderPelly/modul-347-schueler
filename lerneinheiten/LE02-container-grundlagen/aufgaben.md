@@ -21,7 +21,11 @@ nav_order: 2
 2. Starte daraus einen Container im Hintergrund namens `mein-web` und leite deinen lokalen Port `8080` auf Port `80` des Containers um.
 3. Öffne im Browser `http://localhost:8080` und prüfe anschliessend mit `docker logs mein-web`, ob dein Zugriff protokolliert wurde.
 4. Verbinde dich mit `docker exec -it mein-web sh` in den Container und ändere die Startseite:
-   `echo "<h1>Hallo Modul 347</h1>" > /usr/share/nginx/html/index.html`
+
+   ```sh
+   echo "<h1>Hallo Modul 347</h1>" > /usr/share/nginx/html/index.html
+   ```
+
    Verlasse die Shell mit `exit` und lade die Seite im Browser neu.
 
 ## Aufgabe 3 – Flüchtigkeit & Aufräumen erleben (15 Min., einzeln)

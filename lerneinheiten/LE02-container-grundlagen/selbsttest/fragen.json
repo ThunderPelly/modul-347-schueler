@@ -52,6 +52,14 @@
       "loesungBase64": "WyJhIiwiYiJd",
       "erklaerung": "docker logs liest die Ausgaben aus und docker exec startet Befehle in laufenden Containern. Gelöschte Container sind komplett entfernt und erscheinen auch mit docker ps -a nicht mehr.",
       "tipp": "Prüfe, ob ein gelöschter Container noch in einer Liste auftauchen kann."
+    },
+    {
+      "id": "lueckentext-image-container",
+      "typ": "text",
+      "text": "Ergänze: Eine laufende Instanz eines Images heisst ______.",
+      "loesungBase64": "WyJDb250YWluZXIiXQ==",
+      "erklaerung": "Ein Container ist eine laufende Instanz eines Images.",
+      "tipp": "Image ist die Vorlage. Wie heisst die gestartete Instanz?"
     }
   ]
 }

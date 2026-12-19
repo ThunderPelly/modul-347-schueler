@@ -23,7 +23,7 @@ Du kannst:
 
 ## Aufgabe 1 – Monolith und Microservices vergleichen
 
-**Zeit:** 15 Minuten, einzeln und anschliessend zu zweit.
+> **Zeit:** 15 Minuten · **Arbeitsform:** einzeln und anschliessend zu zweit
 
 **Auftrag:**
 
@@ -31,26 +31,26 @@ Du kannst:
 2. Ergänze für den Monolithen und für Microservices je einen konkreten Vorteil und einen Nachteil.
 3. Vergleiche deine Ergebnisse mit einer zweiten Person und besprecht Unterschiede.
 
-**Erwartetes Ergebnis:** Eine Tabelle mit vier Vergleichsmerkmalen und je einem Vor- und Nachteil für beide Architekturansätze.
+> **Erwartetes Ergebnis:** Eine Tabelle mit vier Vergleichsmerkmalen und je einem Vor- und Nachteil für beide Architekturansätze.
 
-**Selbstkontrolle:** Zeigt deine Tabelle für jedes Merkmal einen klaren Unterschied? Sind Vor- und Nachteile für beide Ansätze vorhanden? Prüfe deine Aussagen mit dem Wiki.
+> **Selbstkontrolle:** Zeigt deine Tabelle für jedes Merkmal einen klaren Unterschied? Sind Vor- und Nachteile für beide Ansätze vorhanden? Prüfe deine Aussagen mit dem Wiki.
 
 ## Aufgabe 2 – Architekturwahl begründen
 
-**Zeit:** 15 Minuten, zu zweit.
+> **Zeit:** 15 Minuten · **Arbeitsform:** zu zweit
 
 **Auftrag:** Beurteilt für beide Szenarien, ob ihr eher einen **Monolithen** (z. B. App-Container + Datenbank-Container) oder eine **Microservice-Architektur** empfehlt. Begründet eure Wahl jeweils mit mindestens zwei Argumenten aus den Rahmenbedingungen:
 
 - **Szenario A (Support-Dienst aus LE 01):** Ein 8-köpfiges Support-Team benötigt einen internen Ticket-Dienst werktags von 08:00 bis 17:00 Uhr. Zwei Entwickelnde pflegen die Anwendung neben anderen Aufgaben; das Budget ist knapp.
 - **Szenario B (Nationale Event-Plattform):** Eine Ticket-Plattform hat im Normalbetrieb wenige Zugriffe, muss aber bei Verkaufsstarts innerhalb von Sekunden zehntausende gleichzeitige Platzreservationen verarbeiten, während Statistik- und Rechnungsdienste normal weiterlaufen. Vier getrennte Entwicklungsteams arbeiten parallel an der Plattform.
 
-**Erwartetes Ergebnis:** Zwei begründete Architekturentscheidungen mit Bezug auf die Rahmenbedingungen.
+> **Erwartetes Ergebnis:** Zwei begründete Architekturentscheidungen mit Bezug auf die Rahmenbedingungen.
 
-**Selbstkontrolle:** Bezieht sich eure Begründung auf Faktoren wie Teamgrösse, Lastverhalten oder Betriebsaufwand statt nur auf technische Schlagworte?
+> **Selbstkontrolle:** Bezieht sich eure Begründung auf Faktoren wie Teamgrösse, Lastverhalten oder Betriebsaufwand statt nur auf technische Schlagworte?
 
 ## Aufgabe 3 – Dienste und Abhängigkeiten skizzieren
 
-**Zeit:** 15 Minuten, zu zweit.
+> **Zeit:** 15 Minuten · **Arbeitsform:** zu zweit
 
 **Ausgangslage:** Für eine erweiterte Webanwendung sollen folgende vier Bestandteile als getrennte Container betrieben werden:
 
@@ -65,9 +65,9 @@ Du kannst:
 2. Zeichnet mit Pfeilen ein, welcher Dienst auf welchen anderen Dienst zugreift (Richtung der Anfrage / Abhängigkeit).
 3. Markiert deutlich, welcher Container von aussen (Benutzende) erreichbar sein muss und welche Container nur im internen Netz kommunizieren.
 
-**Erwartetes Ergebnis:** Eine übersichtliche Skizze (auf Papier oder digital) mit allen vier Containern, klaren Pfeilrichtungen und einer sichtbaren Grenze zwischen externem und internem Zugriff.
+> **Erwartetes Ergebnis:** Eine übersichtliche Skizze (auf Papier oder digital) mit allen vier Containern, klaren Pfeilrichtungen und einer sichtbaren Grenze zwischen externem und internem Zugriff.
 
-**Selbstkontrolle:** Sind alle vier Dienste enthalten? Zeigen die Pfeile, wer die Verbindung aufbaut? Ist die Datenbank vor direktem Zugriff von aussen geschützt?
+> **Selbstkontrolle:** Sind alle vier Dienste enthalten? Zeigen die Pfeile, wer die Verbindung aufbaut? Ist die Datenbank vor direktem Zugriff von aussen geschützt?
 
 ## Abgabe
 

@@ -52,6 +52,14 @@
       "loesungBase64": "WyJiIl0=",
       "erklaerung": "Da Container den Kern des Hosts teilen, läuft auf einem Linux-Host kein nativer Windows-Kern. Eine VM stellt über virtualisierte Hardware ein eigenes Windows-Gastbetriebssystem bereit.",
       "tipp": "Denke daran, ob ein Container einen anderen Betriebssystemkern als der Host nutzen kann."
+    },
+    {
+      "id": "lueckentext-betriebssystemkern",
+      "typ": "text",
+      "text": "Ergänze: Eine VM hat normalerweise ein eigenes Gastbetriebssystem mit eigenem ______.",
+      "loesungBase64": "WyJCZXRyaWVic3N5c3RlbWtlcm4iLCJLZXJuZWwiXQ==",
+      "erklaerung": "Eine virtuelle Maschine führt normalerweise ein Gastbetriebssystem mit eigenem Betriebssystemkern (Kernel) aus.",
+      "tipp": "Der gesuchte Begriff ist auch als Kernel bekannt."
     }
   ]
 }

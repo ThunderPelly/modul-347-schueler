@@ -18,6 +18,8 @@ themen:
 - Für eine Anwendung begründen, welche Architektur und Container-Komposition geeignet ist.
 - Dienste, Schnittstellen und Abhängigkeiten einer mehrteiligen Anwendung strukturiert skizzieren.
 
+> **Merke:** Ein Monolith beschreibt eine zusammenhängende Anwendungsarchitektur – nicht zwingend einen einzelnen Container.
+
 ## Grundlagen
 
 ### Monolithische Architektur

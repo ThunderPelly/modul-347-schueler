@@ -17,6 +17,8 @@ themen:
 - Container-Images über ihren vollständigen Namen (Registry, Namespace, Repository, Tag) einordnen und beziehen.
 - Container mit Port-Mapping starten, ihren Zustand und ihre Logs prüfen, Befehle darin ausführen sowie Container und Images sauber stoppen und entfernen.
 
+> **Merke:** Ein Image ist die Vorlage, ein Container die laufende Instanz. Änderungen in der flüchtigen Schreibschicht gehen beim Löschen des Containers verloren.
+
 ## Grundlagen
 
 ### Vorraussetzungen

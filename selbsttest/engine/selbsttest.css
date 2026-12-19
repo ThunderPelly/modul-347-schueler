@@ -82,6 +82,26 @@ input {
   accent-color: #245e91;
 }
 
+.textantwort {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 32rem;
+  margin: 0.75rem 0;
+  font-weight: 600;
+}
+
+input[type="text"] {
+  width: 100%;
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #aeb9c7;
+  border-radius: 8px;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+  font-weight: 400;
+}
+
 button {
   font: inherit;
   font-weight: 600;

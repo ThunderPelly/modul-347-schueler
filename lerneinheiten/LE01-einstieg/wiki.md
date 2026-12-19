@@ -14,6 +14,8 @@ themen:
 
 Nach dieser Lerneinheit kannst du Container und virtuelle Maschinen vergleichen, eine einfache Technologieentscheidung begründen und Anforderungen an einen Dienst erfassen.
 
+> **Merke:** Eine VM bringt ein eigenes Gastbetriebssystem mit. Container auf demselben Host teilen sich dessen Betriebssystemkern.
+
 ## Warum virtualisieren?
 
 Eine Anwendung benötigt neben ihrem eigenen Code beispielsweise Bibliotheken und eine passende Laufzeitumgebung. Diese Abhängigkeiten und unterschiedliche Systeme können dazu führen, dass sie nicht überall gleich funktioniert. Virtualisierung und Containerisierung bieten unterschiedliche Möglichkeiten, Anwendungen bereitzustellen und voneinander zu trennen.
@@ -57,12 +59,16 @@ Ein Team entwickelt eine kleine Bildverarbeitung. Auf Entwicklungsrechnern sind 
 
 Bevor eine Technologie gewählt wird, sollten die Beteiligten klären, was ein Dienst leisten und unter welchen Bedingungen er betrieben werden soll:
 
-- **Funktionale Anforderungen:** Welche Funktionen benötigen die Nutzenden?
-- **Qualitäts- und Betriebsanforderungen:** Welche Erwartungen gibt es beispielsweise an Zugriffsschutz, Datenhaltung (z. B. ob Daten nach einem Neustart erhalten bleiben), Verfügbarkeit oder Ressourcen?
-- **Rahmenbedingungen:** Welche Geräte, Betriebssysteme, Vorgaben oder Budgets sind gegeben?
-- **Offene Fragen:** Welche Angaben fehlen noch, bevor eine Entscheidung möglich ist?
+| Kategorie | Leitfrage |
+|---|---|
+| **Funktionale Anforderungen** | Welche Funktionen benötigen die Nutzenden? |
+| **Qualitäts- und Betriebsanforderungen** | Welche Erwartungen gibt es beispielsweise an Zugriffsschutz, Datenhaltung (z. B. ob Daten nach einem Neustart erhalten bleiben), Verfügbarkeit oder Ressourcen? |
+| **Rahmenbedingungen** | Welche Geräte, Betriebssysteme, Vorgaben oder Budgets sind gegeben? |
+| **Offene Fragen** | Welche Angaben fehlen noch, bevor eine Entscheidung möglich ist? |
 
 Anforderungen sollten möglichst konkret und überprüfbar sein. Statt «Der Dienst soll schnell sein» ist eine vereinbarte Antwortzeit für einen definierten Vorgang hilfreicher. Eine solche Zahl darf nicht einfach erfunden werden: Sie muss mit den Beteiligten geklärt werden.
+
+> **Merke:** Erst Anforderungen und offene Fragen klären, dann eine Technologie auswählen.
 
 ## Weiterführende Quellen
 

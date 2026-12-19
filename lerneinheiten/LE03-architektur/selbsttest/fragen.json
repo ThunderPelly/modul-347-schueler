@@ -52,6 +52,14 @@
       "loesungBase64": "WyJhIiwiYyJd",
       "erklaerung": "Datenbanken gehören ins interne Netz ohne direkten Aussenzugriff, und Microservices nutzen definierte APIs. Der Aufwand für Monitoring und Fehlersuche steigt bei Microservices allerdings eher an.",
       "tipp": "Prüfe, ob viele verteilte Dienste die Fehlersuche einfacher oder komplexer machen."
+    },
+    {
+      "id": "lueckentext-skalierung",
+      "typ": "text",
+      "text": "Ergänze: Dieses gezielte Vervielfachen eines einzelnen Dienstes nennt man ______.",
+      "loesungBase64": "WyJTa2FsaWVydW5nIl0=",
+      "erklaerung": "Bei gezielter Skalierung wird nur der stärker belastete Dienst vervielfacht, statt die ganze Anwendung zu vergrössern.",
+      "tipp": "Der Begriff beginnt mit «Skal…»."
     }
   ]
 }

@@ -23,7 +23,7 @@ Du kannst:
 
 ## Aufgabe 1 – Container und VM vergleichen
 
-**Zeit:** 20 Minuten, einzeln und anschliessend zu zweit.
+> **Zeit:** 20 Minuten · **Arbeitsform:** einzeln und anschliessend zu zweit
 
 **Auftrag:**
 
@@ -31,13 +31,13 @@ Du kannst:
 2. Ergänze für Container und VM je einen Vorteil und einen Nachteil.
 3. Vergleiche deine Ergebnisse mit einer zweiten Person und besprecht Unterschiede.
 
-**Erwartetes Ergebnis:** Eine Tabelle mit drei Vergleichsmerkmalen und je einem Vor- und Nachteil für beide Ansätze.
+> **Erwartetes Ergebnis:** Eine Tabelle mit drei Vergleichsmerkmalen und je einem Vor- und Nachteil für beide Ansätze.
 
-**Selbstkontrolle:** Ist für jedes Merkmal ein Unterschied beschrieben? Sind Vor- und Nachteile für beide Ansätze vorhanden? Prüfe deine Aussagen mit dem Wiki.
+> **Selbstkontrolle:** Ist für jedes Merkmal ein Unterschied beschrieben? Sind Vor- und Nachteile für beide Ansätze vorhanden? Prüfe deine Aussagen mit dem Wiki.
 
 ## Aufgabe 2 – Einen Einsatz beurteilen
 
-**Zeit:** 10 Minuten, einzeln.
+> **Zeit:** 10 Minuten · **Arbeitsform:** einzeln
 
 **Auftrag:** Wähle für jedes Szenario **Container** oder **VM** und begründe deine Wahl mit einem technischen Merkmal und einem möglichen Nachteil:
 
@@ -45,13 +45,13 @@ Du kannst:
 - **B:** Auf einem bestehenden Linux-Server soll zusätzlich eine ältere Windows-Buchhaltungssoftware betrieben werden. Die eingesetzte Virtualisierungsplattform unterstützt Windows als Gastsystem.
 - **C (Zusatz für Schnelle):** Ein Anbieter hostet Anwendungen für verschiedene Firmenkunden auf derselben Hardware und möchte das Risiko minimieren, dass ein Sicherheitsleck in einer Kundenumgebung auf andere übergreift.
 
-**Erwartetes Ergebnis:** Zwei (bzw. drei) begründete Entscheidungen mit je einem Nachteil.
+> **Erwartetes Ergebnis:** Zwei (bzw. drei) begründete Entscheidungen mit je einem Nachteil.
 
-**Selbstkontrolle:** Bezieht sich deine Begründung auf ein technisches Merkmal (z. B. Betriebssystemkern oder Isolation)? Ist der genannte Nachteil ein Risiko oder Aufwand, den das Team beachten muss?
+> **Selbstkontrolle:** Bezieht sich deine Begründung auf ein technisches Merkmal (z. B. Betriebssystemkern oder Isolation)? Ist der genannte Nachteil ein Risiko oder Aufwand, den das Team beachten muss?
 
 ## Aufgabe 3 – Anforderungen erfassen
 
-**Zeit:** 15 Minuten, zu zweit.
+> **Zeit:** 15 Minuten · **Arbeitsform:** zu zweit
 
 **Ausgangslage:** In den kommenden Lektionen wirst du einen einfachen Dienst selbst containerisieren. Bevor wir eine Technik wählen, klären wir zuerst, was der Dienst leisten muss:
 
@@ -63,9 +63,9 @@ Ein Team aus acht Personen möchte einen internen Dienst für Supportanfragen. M
 2. Formuliert mindestens zwei offene Fragen an das Team, die für die spätere Umsetzung relevant sind.
 3. Markiert allfällige Annahmen ausdrücklich. Wählt noch keine technische Lösung.
 
-**Erwartetes Ergebnis:** Eine Liste mit mindestens vier Anforderungen, deren Kategorie und mindestens zwei offenen Fragen.
+> **Erwartetes Ergebnis:** Eine Liste mit mindestens vier Anforderungen, deren Kategorie und mindestens zwei offenen Fragen.
 
-**Selbstkontrolle:** Lassen sich eure Anforderungen auf die Ausgangslage zurückführen? Sind unbekannte Werte als Frage oder Annahme gekennzeichnet? Könnte jemand grundsätzlich prüfen, ob die formulierten Anforderungen erfüllt sind?
+> **Selbstkontrolle:** Lassen sich eure Anforderungen auf die Ausgangslage zurückführen? Sind unbekannte Werte als Frage oder Annahme gekennzeichnet? Könnte jemand grundsätzlich prüfen, ob die formulierten Anforderungen erfüllt sind?
 
 ## Abgabe
 
