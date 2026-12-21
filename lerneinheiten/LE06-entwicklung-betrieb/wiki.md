@@ -25,6 +25,8 @@ themen:
 
 Dieselbe Anwendung läuft in der Entwicklung, im Test und im Betrieb, jeweils mit anderen Einstellungen: andere Datenbank, anderer Titel, andere Protokollierung. Würde man diese Einstellungen ins Image einbauen, bräuchte jede Umgebung ein eigenes Image. Stattdessen liest die Anwendung ihre Konfiguration beim Start aus **Umgebungsvariablen**. So kann dasselbe getestete Image überall eingesetzt werden.
 
+![Ein einziges Image wird in Entwicklung, Test und Betrieb mit jeweils anderen Umgebungsvariablen gestartet.](./bilder/ein-image-viele-umgebungen.svg)
+
 | Woher kommt der Wert? | Beispiel | Einsatz |
 |---|---|---|
 | `ENV` im `Dockerfile` | `ENV LOG_LEVEL=info` | Sinnvolle Standardwerte, die für alle gelten |
@@ -72,6 +74,8 @@ Unterstützt die Anwendung ein automatisches Neuladen, wie viele Entwicklungsser
 | **Konfiguration** | Lokale `.env` | Von der Betriebsplattform gesetzt |
 
 Ein Entwicklungsserver mit Fehlerseite (Debugger) darf im Betrieb nie erreichbar sein. Über eine solche Seite lässt sich unter Umständen Code auf dem Server ausführen.
+
+![Entwicklung mit Bind Mount und Entwicklungsserver im Vergleich zum Betrieb mit Code im Image, Produktionsserver und eigenem Benutzer.](./bilder/entwicklung-vs-betrieb.svg)
 
 ### Ein Image für den Betrieb
 

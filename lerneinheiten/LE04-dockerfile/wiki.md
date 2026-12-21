@@ -25,6 +25,8 @@ themen:
 
 In LE 02 hast du fertige Images aus einer Registry verwendet. Für eine eigene Anwendung erstellst du das Image selbst. Die Bauanleitung dafür ist das **Dockerfile**: eine Textdatei ohne Endung, die Schritt für Schritt beschreibt, wie das Image entsteht. Weil die Anleitung im Repository liegt, kann jede Person dasselbe Image wieder bauen. Man spricht von einem **reproduzierbaren** Build.
 
+![Ein Dockerfile wird mit docker build zu einem Image aus Schichten, aus dem docker run einen laufenden Container startet.](./bilder/dockerfile-build-run.svg)
+
 ### Die wichtigsten Anweisungen
 
 | Anweisung | Aufgabe | Beispiel |
@@ -55,6 +57,8 @@ docker run -d --name mein-dienst -p 8080:3000 mein-dienst:1.0
 Jede Anweisung im `Dockerfile` erzeugt eine **Schicht** (Layer). Beim nächsten Build verwendet Docker eine Schicht aus dem **Cache** wieder, solange sich die Anweisung und die dafür kopierten Dateien nicht geändert haben. Sobald sich eine Schicht ändert, werden **alle folgenden Schichten neu gebaut**.
 
 Daraus folgt eine einfache Regel: **Was sich selten ändert, gehört nach oben.** Abhängigkeiten ändern sich selten, der eigene Code oft. Deshalb kopiert man zuerst nur die Datei mit den Abhängigkeiten, installiert sie und kopiert erst danach den restlichen Code. Ändert sich nur der Code, bleibt die teure Installation im Cache.
+
+![Vergleich zweier Reihenfolgen: Wird der Code vor der Installation kopiert, muss nach jeder Code-Änderung alles neu installiert werden. Werden zuerst nur die Abhängigkeiten installiert, kommen diese Schichten aus dem Cache.](./bilder/schichten-cache.svg)
 
 Mit `docker history <image>` siehst du die Schichten eines Images und ihre Grösse.
 

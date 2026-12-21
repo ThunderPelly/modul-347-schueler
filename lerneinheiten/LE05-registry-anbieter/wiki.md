@@ -36,6 +36,8 @@ docker push registry.example.ch/team-a/bibliothek:2.0
 
 Docker lädt nur Schichten hoch, die in der Registry noch fehlen. Ein Basis-Image wie `python:3.12-slim` wird deshalb nicht bei jeder Version erneut übertragen.
 
+![Ablauf vom Entwicklungsrechner über die Registry zum Server: taggen, anmelden, hochladen, beziehen und starten.](./bilder/registry-push-pull.svg)
+
 ### Eine Registry selbst betreiben
 
 Eine Registry ist selbst ein Dienst und lässt sich als Container starten, z. B. mit dem offiziellen Image `registry:2`. Unternehmen betreiben so eigene Registries im internen Netz; für den produktiven Einsatz gibt es umfangreichere Lösungen wie Harbor. Zum Üben reicht eine lokale Registry auf `localhost`, für die keine Anmeldung nötig ist.
@@ -107,6 +109,8 @@ Je grösser eine Anwendung und je höher die Anforderungen an Verfügbarkeit, de
 | **Docker Compose** | Mehrere zusammengehörende Container auf **einem** Rechner mit einer Datei beschreiben und gemeinsam starten | Entwicklung, kleine Anwendungen auf einem Server |
 | **Kubernetes** | Container auf einem **Cluster** aus vielen Rechnern verteilen, skalieren und bei Ausfällen automatisch neu starten | Grosse Anwendungen mit hohen Anforderungen an Verfügbarkeit |
 | **Managed Container Service** (z. B. Azure Container Apps, Google Cloud Run, AWS Fargate) | Container in der Cloud ausführen, ohne Server oder Cluster selbst zu betreiben | Dienste mit schwankender Last, wenig eigener Betriebsaufwand |
+
+![Vier Stufen von Docker über Docker Compose und Kubernetes bis zum Managed Container Service: mehr Container, mehr Rechner, mehr Automatisierung.](./bilder/orchestrierung.svg)
 
 Auch Kubernetes gibt es als Cloud-Dienst (z. B. AKS, EKS, GKE). Der Anbieter betreibt dann die Steuerung des Clusters, das Team verwaltet die Anwendungen.
 

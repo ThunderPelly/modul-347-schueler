@@ -9,4 +9,4 @@ nav_exclude: true
 
 Hier findest du die Lernmaterialien zu Containern: Grundlagen, Aufgaben und Selbsttests. Die [Modullandschaft]({{ '/modullandschaft/' | relative_url }}) zeigt den Lernweg und die Lernziele aller 18 Einheiten.
 
-Starte mit der [Übersicht der Lerneinheiten]({{ '/lerneinheiten/' | relative_url }}) oder wähle einen der drei Hauptbereiche in der Navigation.
+Starte mit der [Übersicht der Lerneinheiten]({{ '/lerneinheiten/' | relative_url }}) oder wähle einen Bereich in der Navigation. Termine und Bewertungsraster der Prüfungen findest du unter [Leistungsbeurteilung]({{ '/leistungsbeurteilung/' | relative_url }}).

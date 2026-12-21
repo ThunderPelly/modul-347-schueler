@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-labelledby="titel beschreibung">
+  <title id="titel">Container in der Entwicklung und im Betrieb</title>
+  <desc id="beschreibung">Links die Entwicklung: Ein Projektordner auf dem Laptop wird per Bind Mount in den Container eingeblendet. Im Container läuft ein Entwicklungsserver mit automatischem Neuladen und Debugger, oft als root. Rechts der Betrieb: Der Code ist fest im Image enthalten. Im Container läuft ein Produktionsserver als eigener Benutzer ohne Administratorrechte. Die Konfiguration und Geheimnisse liefert die Plattform.</desc>
+
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#285c89"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="400" rx="18" fill="#f3f6fa"/>
+  <text x="440" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#17283c">Entwicklung und Betrieb</text>
+
+  <!-- ENTWICKLUNG -->
+  <rect x="28" y="60" width="400" height="300" rx="14" fill="#ffffff" stroke="#2466a5" stroke-width="3"/>
+  <text x="228" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#194e80">Entwicklung</text>
+
+  <rect x="46" y="110" width="150" height="110" rx="10" fill="#e8f1fb" stroke="#8fb3d9" stroke-width="1.5"/>
+  <text x="121" y="134" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#17283c">Laptop</text>
+  <rect x="62" y="146" width="118" height="58" rx="6" fill="#dbeafe"/>
+  <text x="121" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#17283c">Projektordner</text>
+  <text x="121" y="188" text-anchor="middle" font-family="Courier New, monospace" font-size="12" fill="#526377">server.js …</text>
+
+  <line x1="200" y1="175" x2="252" y2="175" stroke="#285c89" stroke-width="3" marker-start="url(#pfeil)" marker-end="url(#pfeil)"/>
+  <text x="226" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#194e80">Bind</text>
+  <text x="226" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#194e80">Mount</text>
+
+  <rect x="256" y="110" width="154" height="110" rx="10" fill="#ffffff" stroke="#2466a5" stroke-width="2"/>
+  <text x="333" y="134" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#17283c">Container</text>
+  <rect x="270" y="146" width="126" height="58" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="333" y="168" text-anchor="middle" font-family="Courier New, monospace" font-size="12" fill="#17283c">/app</text>
+  <text x="333" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#526377">= Projektordner</text>
+
+  <text font-family="Arial, sans-serif" font-size="14" fill="#17283c">
+    <tspan x="52" y="252">• Code vom Laptop, Änderung sofort sichtbar</tspan>
+    <tspan x="52" y="276">• Entwicklungsserver: Neuladen, Debugger</tspan>
+    <tspan x="52" y="300">• Benutzer oft root</tspan>
+    <tspan x="52" y="324">• Konfiguration aus lokaler .env</tspan>
+  </text>
+
+  <!-- BETRIEB -->
+  <rect x="452" y="60" width="400" height="300" rx="14" fill="#ffffff" stroke="#2466a5" stroke-width="3"/>
+  <text x="652" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#194e80">Betrieb</text>
+
+  <rect x="470" y="110" width="150" height="110" rx="10" fill="#e8f1fb" stroke="#8fb3d9" stroke-width="1.5"/>
+  <text x="545" y="134" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#17283c">Plattform</text>
+  <rect x="486" y="146" width="118" height="58" rx="6" fill="#dbeafe"/>
+  <text x="545" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#17283c">Konfiguration</text>
+  <text x="545" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#17283c">und Secrets</text>
+
+  <line x1="624" y1="175" x2="676" y2="175" stroke="#285c89" stroke-width="3" marker-end="url(#pfeil)"/>
+  <text x="650" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#194e80">beim</text>
+  <text x="650" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#194e80">Start</text>
+
+  <rect x="680" y="110" width="154" height="110" rx="10" fill="#ffffff" stroke="#2466a5" stroke-width="2"/>
+  <text x="757" y="134" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#17283c">Container</text>
+  <rect x="694" y="146" width="126" height="26" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="757" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17283c">Produktionsserver</text>
+  <rect x="694" y="178" width="126" height="26" rx="5" fill="#dbeafe"/>
+  <text x="757" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17283c">Code im Image</text>
+
+  <text font-family="Arial, sans-serif" font-size="14" fill="#17283c">
+    <tspan x="476" y="252">• Code fest im Image, unveränderlich</tspan>
+    <tspan x="476" y="276">• Produktionsserver, kein Debugger</tspan>
+    <tspan x="476" y="300">• eigener Benutzer ohne Admin-Rechte</tspan>
+    <tspan x="476" y="324">• Konfiguration von der Plattform</tspan>
+  </text>
+
+  <text x="440" y="386" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#34485e">Bind Mount und Debugger nur in der Entwicklung · Im Betrieb läuft genau das getestete Image.</text>
+</svg>
