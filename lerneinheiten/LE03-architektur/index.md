@@ -8,7 +8,7 @@ has_toc: false
 
 # LE 03 – Architektur
 
-Vergleiche Monolithen und Microservices und skizziere eine mehrteilige Container-Anwendung.
+Vergleiche Monolithen und Microservices, bestimme Komponenten aus Anforderungen und skizziere eine mehrteilige Container-Anwendung.
 
 - [Wiki]({{ '/lerneinheiten/LE03-architektur/wiki/' | relative_url }})
 - [Aufgaben]({{ '/lerneinheiten/LE03-architektur/aufgaben/' | relative_url }})

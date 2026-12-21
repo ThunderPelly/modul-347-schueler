@@ -41,6 +41,19 @@
       "tipp": "Überlege, was passiert, wenn du nur die Web-App aktualisieren möchtest, ohne die Datenbank zu stoppen."
     },
     {
+      "id": "komponenten-aus-anforderungen",
+      "typ": "single",
+      "text": "Eine Anforderung lautet: «Bestellungen bleiben auch nach einem Neustart der Container erhalten und sind nicht direkt aus dem Internet erreichbar.» Welche Folgerung für die Komponenten ist am besten begründet?",
+      "optionen": [
+        { "id": "a", "text": "Die Web-App speichert die Bestellungen in ihrer eigenen Schreibschicht, damit keine zusätzliche Komponente nötig ist." },
+        { "id": "b", "text": "Es braucht eine eigene Datenhaltungs-Komponente mit dauerhaften Daten, die nur intern erreichbar ist." },
+        { "id": "c", "text": "Jede Funktion der Anwendung erhält einen eigenen Microservice mit öffentlichem Port." }
+      ],
+      "loesungBase64": "WyJiIl0=",
+      "erklaerung": "Aus der Anforderung folgen zwei Eigenschaften: dauerhafte Daten und nur interner Zugriff. Eine eigene Datenhaltungs-Komponente im internen Netz erfüllt beides. Die Schreibschicht eines Containers ist flüchtig.",
+      "tipp": "Lies die Anforderung in zwei Teilen: Was sagt sie über die Daten, und was sagt sie über den Zugriff?"
+    },
+    {
       "id": "architektur-sicherheit",
       "typ": "multiple",
       "text": "Welche Aussagen zu einer mehrteiligen Container-Architektur treffen zu? (Mehrere Antworten möglich)",

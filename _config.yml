@@ -12,5 +12,6 @@ relative_links:
 exclude:
   - README.md
   - lerneinheiten/README.md
+  - starter-app
 enable_toc: false
 toc: false

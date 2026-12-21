@@ -3,6 +3,7 @@ title: "LE 03 – Architektur: Wiki"
 parent: LE 03 – Architektur
 nav_order: 1
 themen:
+  - anforderungen
   - architektur
   - monolithen-microservices
   - container-komposition
@@ -16,6 +17,7 @@ themen:
 
 - **Monolithische** und **Microservice-Architekturen** bezüglich Aufbau, Skalierung, Wartung und Betrieb vergleichen.
 - Für eine Anwendung begründen, welche Architektur und Container-Komposition geeignet ist.
+- Aus funktionalen und betrieblichen Anforderungen die benötigten Komponenten (Container) bestimmen.
 - Dienste, Schnittstellen und Abhängigkeiten einer mehrteiligen Anwendung strukturiert skizzieren.
 
 > **Merke:** Ein Monolith beschreibt eine zusammenhängende Anwendungsarchitektur – nicht zwingend einen einzelnen Container.
@@ -52,6 +54,25 @@ Bei einer **Microservice-Architektur** wird eine Anwendung in mehrere kleine, fa
 Auch wenn eine Anwendung nicht aus dutzenden Microservices besteht, gilt in der Containerwelt das Prinzip **«Ein Hauptprozess pro Container»**: Webserver, Anwendungslogik und Datenbank laufen meist in getrennten Containern, damit sie unabhängig aktualisiert, neu gestartet und konfiguriert werden können.
 
 ![width:820](./bilder/container-komposition.svg)
+
+### Von Anforderungen zu Komponenten
+
+In LE 01 hast du **funktionale** und **betriebliche Anforderungen** erfasst. Daraus leitest du ab, welche Komponenten eine Container-Lösung braucht. Gehe dabei schrittweise vor:
+
+1. **Aufgaben erkennen:** Welche Aufgaben muss das System erfüllen (z. B. Seiten ausliefern, Daten verarbeiten, Daten speichern, Nachrichten versenden)?
+2. **Aufgaben zu Komponenten bündeln:** Jede Komponente übernimmt eine klar abgegrenzte Aufgabe und läuft als eigener Container. Aufgaben, die eng zusammengehören und gemeinsam geändert werden, bleiben zusammen.
+3. **Rahmenbedingungen prüfen:** Last, Teamgrösse und Budget entscheiden, ob du weiter aufteilst oder bewusst einfach bleibst.
+4. **Eigenschaften festhalten:** Notiere pro Komponente, ob sie **von aussen** erreichbar sein muss oder nur **intern**, ob sie **dauerhafte Daten** speichert (später mit Volumes umgesetzt) und welche Anforderung sie begründet.
+
+Eine **Komponententabelle** macht die Herleitung nachvollziehbar:
+
+| Komponente | Aufgabe | Begründet durch | Zugriff | Dauerhafte Daten |
+|---|---|---|---|---|
+| Name des Containers | Was macht er? | Welche Anforderung(en)? | extern / intern | ja / nein |
+
+> **Prüffrage:** Lässt sich jede Anforderung mindestens einer Komponente zuordnen? Und hat jede Komponente einen Grund in den Anforderungen? Eine Komponente ohne Anforderung ist meist überflüssig.
+
+**Beispiel Fotoalbum:** Ein Verein möchte Fotos online teilen. Anforderungen: Mitglieder laden Fotos im Browser hoch (funktional), Fotos bleiben auch nach einem Neustart erhalten (betrieblich), Vorschaubilder werden automatisch erzeugt, ohne das Hochladen zu bremsen (funktional/betrieblich). Daraus ergeben sich eine Web-App (extern erreichbar), ein Speicher für Fotos und Metadaten (intern, dauerhafte Daten) und ein Hintergrunddienst für Vorschaubilder (intern). Weil der Verein klein ist, braucht es keine weitere Aufteilung.
 
 ## Beispiel
 

@@ -1,0 +1,66 @@
+{
+  "titel": "LE 05 – Selbsttest: Registry, Anbieter und Orchestrierung",
+  "fragen": [
+    {
+      "id": "push-tag",
+      "typ": "single",
+      "text": "Du willst das lokale Image support-app:1.2 in die Registry registry.example.ch hochladen. Was musst du vor docker push tun?",
+      "optionen": [
+        { "id": "a", "text": "Das Image neu bauen, weil Images nur beim Bauen einer Registry zugeordnet werden können." },
+        { "id": "b", "text": "Nichts, docker push lädt jedes Image automatisch in die zuletzt verwendete Registry." },
+        { "id": "c", "text": "Dem Image mit docker tag einen Namen geben, der die Registry enthält, z. B. registry.example.ch/support-app:1.2." }
+      ],
+      "loesungBase64": "WyJjIl0=",
+      "erklaerung": "Der Image-Name bestimmt die Ziel-Registry. Mit docker tag erhält ein bestehendes Image einen zusätzlichen Namen, ohne neu gebaut zu werden.",
+      "tipp": "Erinnere dich an den Aufbau von Image-Namen aus LE 02."
+    },
+    {
+      "id": "token",
+      "typ": "multiple",
+      "text": "Welche Aussagen zu Zugangsdaten für eine Registry treffen zu? (Mehrere Antworten möglich)",
+      "optionen": [
+        { "id": "a", "text": "Ein Zugriffstoken sollte nur die Rechte haben, die wirklich gebraucht werden." },
+        { "id": "b", "text": "Das Token kann im Dockerfile hinterlegt werden, solange das Repository privat ist." },
+        { "id": "c", "text": "Ein versehentlich veröffentlichtes Token muss sofort widerrufen werden." },
+        { "id": "d", "text": "Mit --password-stdin landet das Token nicht im Befehlsverlauf." }
+      ],
+      "loesungBase64": "WyJhIiwiYyIsImQiXQ==",
+      "erklaerung": "Tokens erhalten minimale Rechte, werden über die Standardeingabe übergeben und bei einem Leck sofort widerrufen. In ein Dockerfile oder Image gehören sie nie, auch nicht in privaten Repositories.",
+      "tipp": "Wer ein Image bezieht, kann alles lesen, was darin steckt."
+    },
+    {
+      "id": "kriterium-standort",
+      "typ": "single",
+      "text": "Ein Spital will Images ablegen, die Konfigurationsdaten mit Bezug zu Patientendaten enthalten. Welches Kriterium ist bei der Anbieterwahl besonders wichtig?",
+      "optionen": [
+        { "id": "a", "text": "Standort der Daten und Einhaltung des Datenschutzes" },
+        { "id": "b", "text": "Möglichst viele öffentliche Repositories" },
+        { "id": "c", "text": "Die Anzahl Sterne des Anbieters auf GitHub" }
+      ],
+      "loesungBase64": "WyJhIl0=",
+      "erklaerung": "Bei sensiblen Daten bestimmen Datenstandort und Datenschutzvorgaben, welche Anbieter überhaupt in Frage kommen.",
+      "tipp": "Welches Kriterium kann einen Anbieter von Anfang an ausschliessen?"
+    },
+    {
+      "id": "compose-vs-kubernetes",
+      "typ": "single",
+      "text": "Worin liegt der wichtigste Unterschied zwischen Docker Compose und Kubernetes?",
+      "optionen": [
+        { "id": "a", "text": "Compose kann nur einen einzigen Container starten, Kubernetes mehrere." },
+        { "id": "b", "text": "Compose beschreibt mehrere Container auf einem Rechner, Kubernetes verteilt Container auf einen Cluster und ersetzt ausgefallene automatisch." },
+        { "id": "c", "text": "Kubernetes ist eine Registry, Compose eine Container-Runtime." }
+      ],
+      "loesungBase64": "WyJiIl0=",
+      "erklaerung": "Compose eignet sich für mehrere zusammengehörende Container auf einem Host. Kubernetes orchestriert Container über viele Rechner hinweg, inklusive Skalierung und Selbstheilung.",
+      "tipp": "Denke an die Anzahl Rechner, auf denen die Container laufen."
+    },
+    {
+      "id": "lueckentext-labels",
+      "typ": "text",
+      "text": "Ergänze: Metadaten wie Titel, Version und Quelle hinterlegst du im Dockerfile mit der Anweisung ______.",
+      "loesungBase64": "WyJMQUJFTCJd",
+      "erklaerung": "Mit LABEL, z. B. LABEL org.opencontainers.image.version=\"1.2\", werden Metadaten im Image gespeichert und lassen sich mit docker inspect auslesen.",
+      "tipp": "Das englische Wort bedeutet «Etikett»."
+    }
+  ]
+}
