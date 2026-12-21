@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" role="img" aria-labelledby="titel beschreibung">
+  <title id="titel">Vom Dockerfile zum laufenden Container</title>
+  <desc id="beschreibung">Links ein Dockerfile als Bauanleitung. Mit docker build entsteht daraus in der Mitte ein schreibgeschütztes Image aus mehreren Schichten. Mit docker run wird rechts daraus ein laufender Container mit Port-Mapping gestartet.</desc>
+
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#285c89"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="330" rx="18" fill="#f3f6fa"/>
+  <text x="440" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#17283c">Vom Dockerfile zum laufenden Container</text>
+
+  <!-- 1. DOCKERFILE -->
+  <rect x="28" y="64" width="236" height="218" rx="14" fill="#ffffff" stroke="#2466a5" stroke-width="3"/>
+  <text x="146" y="94" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#194e80">Dockerfile</text>
+  <rect x="44" y="108" width="204" height="140" rx="8" fill="#17283c"/>
+  <text font-family="Courier New, monospace" font-size="12" fill="#e8f1fb">
+    <tspan x="56" y="132">FROM node:22-alpine</tspan>
+    <tspan x="56" y="152">WORKDIR /app</tspan>
+    <tspan x="56" y="172">COPY package*.json ./</tspan>
+    <tspan x="56" y="192">RUN npm ci</tspan>
+    <tspan x="56" y="212">COPY . .</tspan>
+    <tspan x="56" y="232">CMD ["node", "server.js"]</tspan>
+  </text>
+  <text x="146" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#526377">Bauanleitung (Text im Repository)</text>
+
+  <!-- Pfeil: docker build -->
+  <line x1="272" y1="173" x2="324" y2="173" stroke="#285c89" stroke-width="3" marker-end="url(#pfeil)"/>
+  <text x="298" y="158" text-anchor="middle" font-family="Courier New, monospace" font-size="14" font-weight="bold" fill="#194e80">build</text>
+
+  <!-- 2. IMAGE -->
+  <rect x="332" y="64" width="236" height="218" rx="14" fill="#ffffff" stroke="#2466a5" stroke-width="3"/>
+  <text x="450" y="94" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#194e80">Image</text>
+  <text x="450" y="114" text-anchor="middle" font-family="Courier New, monospace" font-size="14" font-weight="bold" fill="#17283c">mein-dienst:1.0</text>
+  <rect x="350" y="126" width="200" height="26" rx="6" fill="#e8f1fb"/>
+  <text x="450" y="144" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#17283c">Startbefehl</text>
+  <rect x="350" y="156" width="200" height="26" rx="6" fill="#dbeafe"/>
+  <text x="450" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#17283c">Eigener Code</text>
+  <rect x="350" y="186" width="200" height="26" rx="6" fill="#c7ddf4"/>
+  <text x="450" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#17283c">Installierte Abhängigkeiten</text>
+  <rect x="350" y="216" width="200" height="26" rx="6" fill="#b3d1f0"/>
+  <text x="450" y="234" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#17283c">Basis-Image node:22-alpine</text>
+  <text x="450" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#526377">Vorlage, schreibgeschützt</text>
+
+  <!-- Pfeil: docker run -->
+  <line x1="576" y1="173" x2="628" y2="173" stroke="#285c89" stroke-width="3" marker-end="url(#pfeil)"/>
+  <text x="602" y="158" text-anchor="middle" font-family="Courier New, monospace" font-size="14" font-weight="bold" fill="#194e80">run</text>
+
+  <!-- 3. CONTAINER -->
+  <rect x="636" y="64" width="216" height="218" rx="14" fill="#ffffff" stroke="#2466a5" stroke-width="3"/>
+  <text x="744" y="94" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#194e80">Container</text>
+  <text x="744" y="114" text-anchor="middle" font-family="Courier New, monospace" font-size="14" font-weight="bold" fill="#17283c">mein-dienst</text>
+  <rect x="654" y="130" width="180" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="744" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#17283c">Prozess läuft</text>
+  <text x="744" y="163" text-anchor="middle" font-family="Courier New, monospace" font-size="12" fill="#526377">node server.js</text>
+  <rect x="654" y="180" width="180" height="40" rx="6" fill="#dbeafe"/>
+  <text x="744" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#17283c">Port-Mapping</text>
+  <text x="744" y="213" text-anchor="middle" font-family="Courier New, monospace" font-size="12" fill="#526377">-p 8080:3000</text>
+  <text x="744" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#526377">Laufende Instanz</text>
+
+  <text x="440" y="312" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#34485e">RUN wird beim Bauen ausgeführt · CMD bei jedem Start eines Containers</text>
+</svg>

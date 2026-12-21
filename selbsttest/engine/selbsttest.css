@@ -16,52 +16,114 @@ main {
   padding: 2rem 1rem 4rem;
 }
 
-h1 { line-height: 1.2; }
+h1 {
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+}
 
 .intro, fieldset, .ergebnis {
   background: #fff;
   border: 1px solid #d5dee9;
   border-radius: 12px;
-  padding: 1.25rem;
-  margin: 1rem 0;
+  padding: 1.35rem 1.5rem;
+  margin: 1.25rem 0;
+  box-shadow: 0 1px 3px rgba(23, 40, 60, 0.04);
 }
 
-fieldset { min-width: 0; }
+.intro p:first-child { margin-top: 0; }
+.intro p:last-child { margin-bottom: 0; }
 
+fieldset {
+  min-width: 0;
+}
+
+/* Zieht die Legend sauber als normale Überschrift IN die Karte */
 legend {
+  float: left;
+  width: 100%;
   font-weight: 700;
-  padding: 0 .4rem;
+  font-size: 1.05rem;
+  padding: 0;
+  margin-bottom: 0.25rem;
+}
+
+/* Kleiner, dezenter Untertitel ("Wähle eine Antwort.") */
+fieldset > p:first-of-type {
+  clear: both;
+  margin: 0 0 1rem 0;
+  font-size: 0.9rem;
+  color: #526377;
 }
 
 .option {
   display: flex;
   align-items: flex-start;
-  gap: .65rem;
-  margin: .55rem 0;
-  padding: .5rem;
-  border-radius: 6px;
+  gap: 0.7rem;
+  margin: 0.5rem 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.option:hover { background: #f2f5f9; }
+.option:hover {
+  background: #f2f5f9;
+}
 
-input { margin-top: .35rem; }
+/* Hebt die aktuell gewählte Antwort optisch hervor */
+.option:has(input:checked) {
+  background: #eef5fc;
+  border-color: #a9c7e4;
+}
+
+input {
+  margin-top: 0.3rem;
+  accent-color: #245e91;
+}
+
+.textantwort {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 32rem;
+  margin: 0.75rem 0;
+  font-weight: 600;
+}
+
+input[type="text"] {
+  width: 100%;
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #aeb9c7;
+  border-radius: 8px;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+  font-weight: 400;
+}
 
 button {
   font: inherit;
-  padding: .65rem 1rem;
-  border-radius: 7px;
+  font-weight: 600;
+  padding: 0.65rem 1.15rem;
+  border-radius: 8px;
   border: 1px solid #245e91;
   color: #fff;
   background: #245e91;
   cursor: pointer;
 }
 
-button:hover { background: #19486f; }
+button:hover {
+  background: #19486f;
+}
 
 button[type="reset"] {
   color: #245e91;
   background: #fff;
+}
+
+button[type="reset"]:hover {
+  background: #f2f5f9;
 }
 
 button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible {
@@ -72,20 +134,56 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 .aktionen {
   display: flex;
   flex-wrap: wrap;
-  gap: .75rem;
-  margin-top: 1.25rem;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
 }
 
 .feedback {
   border-left: 4px solid #6b7787;
-  padding: .5rem .75rem;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
   margin-top: 1rem;
   background: #f2f5f9;
 }
 
-.feedback.richtig { border-color: #08785d; background: #e6f5ee; }
-.feedback.falsch { border-color: #b43e36; background: #fff0ee; }
-.feedback p { margin: .25rem 0; }
-.fehler { color: #9c2922; font-weight: 700; }
-details { margin-top: .75rem; }
-summary { cursor: pointer; color: #194e80; }
+.feedback.richtig {
+  border-color: #08785d;
+  background: #e6f5ee;
+  color: #064e3b;
+}
+
+.feedback.falsch {
+  border-color: #b43e36;
+  background: #fff0ee;
+  color: #6b1d18;
+}
+
+.feedback p {
+  margin: 0.35rem 0 0 0;
+}
+
+.fehler {
+  color: #9c2922;
+  font-weight: 700;
+}
+
+details {
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+}
+
+summary {
+  cursor: pointer;
+  color: #194e80;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+details p {
+  margin: 0.5rem 0 0 0;
+  padding: 0.65rem 0.85rem;
+  background: #f8fafc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: #334559;
+}

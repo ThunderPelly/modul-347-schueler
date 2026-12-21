@@ -1,0 +1,65 @@
+{
+  "titel": "LE 02 – Selbsttest: Container-Grundlagen",
+  "fragen": [
+    {
+      "id": "image-vs-container",
+      "typ": "single",
+      "text": "Wie hängen ein Container-Image und ein laufender Container zusammen?",
+      "optionen": [
+        { "id": "a", "text": "Ein Image ist die schreibgeschützte Vorlage; ein Container ist eine laufende Instanz davon mit eigener Schreibschicht." },
+        { "id": "b", "text": "Ein Container ist die Vorlage auf Docker Hub; ein Image entsteht erst, wenn man den Container startet." },
+        { "id": "c", "text": "Änderungen in einem laufenden Container werden automatisch direkt in das zugrundeliegende Image zurückgeschrieben." }
+      ],
+      "loesungBase64": "WyJhIl0=",
+      "erklaerung": "Images sind unveränderliche Vorlagen (Read-Only). Beim Start legt die Container-Runtime darüber eine eigene Schreibschicht für den laufenden Container an.",
+      "tipp": "Denke daran, was passiert, wenn du zwei Container aus demselben Image startest."
+    },
+    {
+      "id": "port-mapping",
+      "typ": "single",
+      "text": "Was bewirkt der Parameter -p 8080:80 beim Befehl docker run?",
+      "optionen": [
+        { "id": "a", "text": "Anfragen an Port 8080 des Hosts werden an Port 80 im Container weitergeleitet." },
+        { "id": "b", "text": "Der Container darf maximal 8080 MB RAM und 80 % CPU verwenden." },
+        { "id": "c", "text": "Der Container startet 80-mal und belegt die Ports ab 8080." }
+      ],
+      "loesungBase64": "WyJhIl0=",
+      "erklaerung": "Die Syntax lautet immer Host-Port:Container-Port. So wird ein Dienst im isolierten Container von aussen über den Host erreichbar.",
+      "tipp": "Links vom Doppelpunkt steht der Host, rechts der Container."
+    },
+    {
+      "id": "persistenz-container",
+      "typ": "single",
+      "text": "Du änderst eine Datei direkt in einem laufenden Container und löschst den Container anschliessend mit docker rm. Was passiert?",
+      "optionen": [
+        { "id": "a", "text": "Die Änderung geht zusammen mit der Schreibschicht des Containers verloren." },
+        { "id": "b", "text": "Die Änderung bleibt im Image gespeichert und ist beim nächsten Container-Start wieder da." },
+        { "id": "c", "text": "Docker verhindert das Löschen des Containers automatisch, solange Dateien geändert wurden." }
+      ],
+      "loesungBase64": "WyJhIl0=",
+      "erklaerung": "Die Schreibschicht eines Containers ist flüchtig (ephemeral). Wird der Container entfernt, verschwinden auch alle darin gespeicherten Änderungen.",
+      "tipp": "Überlege, was in Aufgabe 3 mit deiner geänderten index.html passiert ist."
+    },
+    {
+      "id": "befehle-zuordnen",
+      "typ": "multiple",
+      "text": "Welche Aussagen zu Docker-Befehlen treffen zu? (Mehrere Antworten möglich)",
+      "optionen": [
+        { "id": "a", "text": "docker logs zeigt die Konsolenausgaben eines Containers an." },
+        { "id": "b", "text": "docker exec führt einen Befehl innerhalb eines bereits laufenden Containers aus." },
+        { "id": "c", "text": "docker ps zeigt standardmässig auch alle bereits gelöschten Container an." }
+      ],
+      "loesungBase64": "WyJhIiwiYiJd",
+      "erklaerung": "docker logs liest die Ausgaben aus und docker exec startet Befehle in laufenden Containern. Gelöschte Container sind komplett entfernt und erscheinen auch mit docker ps -a nicht mehr.",
+      "tipp": "Prüfe, ob ein gelöschter Container noch in einer Liste auftauchen kann."
+    },
+    {
+      "id": "lueckentext-image-container",
+      "typ": "text",
+      "text": "Ergänze: Eine laufende Instanz eines Images heisst ______.",
+      "loesungBase64": "WyJDb250YWluZXIiXQ==",
+      "erklaerung": "Ein Container ist eine laufende Instanz eines Images.",
+      "tipp": "Image ist die Vorlage. Wie heisst die gestartete Instanz?"
+    }
+  ]
+}

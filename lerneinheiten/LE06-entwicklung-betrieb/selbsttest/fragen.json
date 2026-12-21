@@ -1,0 +1,66 @@
+{
+  "titel": "LE 06 – Selbsttest: Entwicklung und Betrieb",
+  "fragen": [
+    {
+      "id": "ein-image-viele-umgebungen",
+      "typ": "single",
+      "text": "Warum liest eine containerisierte Anwendung ihre Konfiguration aus Umgebungsvariablen?",
+      "optionen": [
+        { "id": "a", "text": "Damit dasselbe getestete Image in Entwicklung, Test und Betrieb mit unterschiedlichen Einstellungen laufen kann." },
+        { "id": "b", "text": "Weil Container keine Dateien lesen können." },
+        { "id": "c", "text": "Weil Umgebungsvariablen automatisch verschlüsselt werden." }
+      ],
+      "loesungBase64": "WyJhIl0=",
+      "erklaerung": "Die Konfiguration kommt von aussen, der Code steckt im Image. So muss nicht für jede Umgebung ein eigenes Image gebaut werden.",
+      "tipp": "Wie viele Images bräuchte man, wenn der Titel fest im Image stehen würde?"
+    },
+    {
+      "id": "geheimnis-im-image",
+      "typ": "single",
+      "text": "Ein Team schreibt ENV DB_PASSWORT=Sommer2027 in sein Dockerfile und lädt das Image in eine private Registry. Was ist das Problem?",
+      "optionen": [
+        { "id": "a", "text": "Es gibt keines, weil die Registry privat ist." },
+        { "id": "b", "text": "Docker lehnt Variablen mit dem Wort Passwort beim Bauen ab." },
+        { "id": "c", "text": "Jede Person und jedes System mit Zugriff auf das Image kann das Passwort z. B. mit docker inspect auslesen." }
+      ],
+      "loesungBase64": "WyJjIl0=",
+      "erklaerung": "Werte aus ENV sind Teil des Images und für alle sichtbar, die das Image beziehen. Geheimnisse werden erst beim Start übergeben.",
+      "tipp": "Überlege, wer alles Zugriff auf ein Image in einer Registry erhält."
+    },
+    {
+      "id": "bind-mount",
+      "typ": "single",
+      "text": "Was bewirkt -v \"$(pwd):/app\" beim Start eines Containers?",
+      "optionen": [
+        { "id": "a", "text": "Das Image wird mit dem aktuellen Ordner neu gebaut." },
+        { "id": "b", "text": "Der aktuelle Ordner des Hosts wird im Container unter /app eingeblendet; Änderungen sind sofort im Container sichtbar." },
+        { "id": "c", "text": "Der Inhalt von /app wird einmalig auf den Host kopiert." }
+      ],
+      "loesungBase64": "WyJiIl0=",
+      "erklaerung": "Ein Bind Mount verbindet einen Ordner des Hosts mit einem Pfad im Container. Das ist praktisch für die Entwicklung, weil kein Neubauen nötig ist.",
+      "tipp": "Denke an Aufgabe 2: Musstest du das Image neu bauen, um die Änderung zu sehen?"
+    },
+    {
+      "id": "betriebsimage",
+      "typ": "multiple",
+      "text": "Welche Merkmale passen zu einem Image für den Betrieb? (Mehrere Antworten möglich)",
+      "optionen": [
+        { "id": "a", "text": "Ein Produktionsserver als Startbefehl" },
+        { "id": "b", "text": "Ein eigener Benutzer ohne Administratorrechte" },
+        { "id": "c", "text": "Ein aktivierter Debugger, damit Fehler schneller gefunden werden" },
+        { "id": "d", "text": "Der Code wird per Bind Mount vom Rechner der Entwicklerin eingeblendet" }
+      ],
+      "loesungBase64": "WyJhIiwiYiJd",
+      "erklaerung": "Im Betrieb enthält das Image den Code selbst, läuft mit Produktionsserver und als Benutzer ohne Administratorrechte. Debugger und Bind Mounts gehören in die Entwicklung.",
+      "tipp": "Was wäre gefährlich, wenn es aus dem Internet erreichbar ist?"
+    },
+    {
+      "id": "lueckentext-user",
+      "typ": "text",
+      "text": "Ergänze: Mit der Dockerfile-Anweisung ______ legst du fest, mit welchem Benutzer der Container läuft.",
+      "loesungBase64": "WyJVU0VSIl0=",
+      "erklaerung": "USER wechselt für die folgenden Anweisungen und den Containerstart zum angegebenen Benutzer, z. B. USER appuser.",
+      "tipp": "Das englische Wort für «Benutzer»."
+    }
+  ]
+}

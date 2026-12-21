@@ -13,6 +13,29 @@
     return typeof wert === "string" && wert.trim().length > 0;
   }
 
+  function normalisiereAntwort(text) {
+    return text.normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase("de-CH");
+  }
+
+  function dekodiereLoesung(frage) {
+    try {
+      const binaer = atob(frage.loesungBase64);
+      const bytes = Uint8Array.from(binaer, (zeichen) => zeichen.charCodeAt(0));
+      return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+    } catch {
+      throw new Error(`Frage ${frage.id}: Die Lösung ist ungültig kodiert.`);
+    }
+  }
+
+  function mischen(liste) {
+    const kopie = [...liste];
+    for (let i = kopie.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [kopie[i], kopie[j]] = [kopie[j], kopie[i]];
+    }
+    return kopie;
+  }
+
   function validiere(daten) {
     if (!daten || !istText(daten.titel) || !Array.isArray(daten.fragen) || daten.fragen.length === 0) {
       throw new Error("Der Fragensatz benötigt einen Titel und mindestens eine Frage.");
@@ -22,12 +45,30 @@
     return daten.fragen.map((frage) => {
       if (!frage || !istText(frage.id) || frageIds.has(frage.id) ||
           !istText(frage.text) || !istText(frage.erklaerung) ||
-          !["single", "multiple"].includes(frage.typ) ||
-          !Array.isArray(frage.optionen) || frage.optionen.length < 2) {
+          !["single", "multiple", "text"].includes(frage.typ)) {
         throw new Error("Eine Frage ist unvollständig oder hat eine doppelte ID.");
       }
       frageIds.add(frage.id);
 
+      const richtigeAntworten = dekodiereLoesung(frage);
+      if (frage.typ === "text") {
+        if (frage.optionen !== undefined || !Array.isArray(richtigeAntworten) ||
+            richtigeAntworten.length === 0 || richtigeAntworten.some((antwort) => !istText(antwort))) {
+          throw new Error(`Frage ${frage.id}: Es werden gültige Musterantworten benötigt.`);
+        }
+        const normalisierteAntworten = richtigeAntworten.map(normalisiereAntwort);
+        if (new Set(normalisierteAntworten).size !== normalisierteAntworten.length) {
+          throw new Error(`Frage ${frage.id}: Musterantworten dürfen nicht doppelt sein.`);
+        }
+        if (frage.tipp !== undefined && !istText(frage.tipp)) {
+          throw new Error(`Frage ${frage.id}: Der Tipp muss ein nicht leerer Text sein.`);
+        }
+        return { ...frage, richtigeAntworten: normalisierteAntworten };
+      }
+
+      if (!Array.isArray(frage.optionen) || frage.optionen.length < 2) {
+        throw new Error(`Frage ${frage.id}: Es werden mindestens zwei Antwortoptionen benötigt.`);
+      }
       const optionIds = new Set();
       for (const option of frage.optionen) {
         if (!option || !istText(option.id) || optionIds.has(option.id) || !istText(option.text)) {
@@ -36,22 +77,16 @@
         optionIds.add(option.id);
       }
 
-      let richtigeOptionen;
-      try {
-        richtigeOptionen = JSON.parse(atob(frage.loesungBase64));
-      } catch {
-        throw new Error(`Frage ${frage.id}: Die Lösung ist ungültig kodiert.`);
-      }
-      if (!Array.isArray(richtigeOptionen) || richtigeOptionen.length === 0 ||
-          (frage.typ === "single" && richtigeOptionen.length !== 1) ||
-          new Set(richtigeOptionen).size !== richtigeOptionen.length ||
-          richtigeOptionen.some((id) => !optionIds.has(id))) {
+      if (!Array.isArray(richtigeAntworten) || richtigeAntworten.length === 0 ||
+          (frage.typ === "single" && richtigeAntworten.length !== 1) ||
+          new Set(richtigeAntworten).size !== richtigeAntworten.length ||
+          richtigeAntworten.some((id) => !optionIds.has(id))) {
         throw new Error(`Frage ${frage.id}: Die Lösung passt nicht zu den Antwortoptionen.`);
       }
       if (frage.tipp !== undefined && !istText(frage.tipp)) {
         throw new Error(`Frage ${frage.id}: Der Tipp muss ein nicht leerer Text sein.`);
       }
-      return { ...frage, richtigeOptionen };
+      return { ...frage, richtigeOptionen: richtigeAntworten };
     });
   }
 
@@ -88,21 +123,36 @@
     gruppe.append(legende);
 
     const hinweis = document.createElement("p");
-    hinweis.textContent = frage.typ === "multiple" ? "Mehrere Antworten sind möglich." : "Wähle eine Antwort.";
+    hinweis.textContent = frage.typ === "multiple" ? "Mehrere Antworten sind möglich."
+      : frage.typ === "text" ? "Ergänze die Lücke."
+      : "Wähle eine Antwort.";
     gruppe.append(hinweis);
 
-    frage.optionen.forEach((option) => {
+    if (frage.typ === "text") {
       const beschriftung = document.createElement("label");
-      beschriftung.className = "option";
+      beschriftung.className = "textantwort";
+      const titel = document.createElement("span");
+      titel.textContent = "Deine Antwort";
       const eingabe = document.createElement("input");
-      eingabe.type = frage.typ === "single" ? "radio" : "checkbox";
       eingabe.name = `frage-${index}`;
-      eingabe.value = option.id;
-      const text = document.createElement("span");
-      text.textContent = option.text;
-      beschriftung.append(eingabe, text);
+      eingabe.type = "text";
+      eingabe.autocomplete = "off";
+      beschriftung.append(titel, eingabe);
       gruppe.append(beschriftung);
-    });
+    } else {
+      mischen(frage.optionen).forEach((option) => {
+        const beschriftung = document.createElement("label");
+        beschriftung.className = "option";
+        const eingabe = document.createElement("input");
+        eingabe.type = frage.typ === "single" ? "radio" : "checkbox";
+        eingabe.name = `frage-${index}`;
+        eingabe.value = option.id;
+        const text = document.createElement("span");
+        text.textContent = option.text;
+        beschriftung.append(eingabe, text);
+        gruppe.append(beschriftung);
+      });
+    }
 
     if (frage.tipp) {
       const details = document.createElement("details");
@@ -139,10 +189,17 @@
     const zaehler = { richtig: 0, falsch: 0, offen: 0 };
 
     rueckmeldungen.forEach(({ gruppe, feedback, frage }) => {
-      const ausgewaehlt = Array.from(gruppe.querySelectorAll("input:checked"), (eingabe) => eingabe.value);
-      const zustand = ausgewaehlt.length === 0 ? "offen"
-        : ausgewaehlt.length === frage.richtigeOptionen.length &&
-          ausgewaehlt.every((id) => frage.richtigeOptionen.includes(id)) ? "richtig" : "falsch";
+      let zustand;
+      if (frage.typ === "text") {
+        const antwort = normalisiereAntwort(gruppe.querySelector('input[type="text"]').value);
+        zustand = antwort.length === 0 ? "offen"
+          : frage.richtigeAntworten.includes(antwort) ? "richtig" : "falsch";
+      } else {
+        const ausgewaehlt = Array.from(gruppe.querySelectorAll("input:checked"), (eingabe) => eingabe.value);
+        zustand = ausgewaehlt.length === 0 ? "offen"
+          : ausgewaehlt.length === frage.richtigeOptionen.length &&
+            ausgewaehlt.every((id) => frage.richtigeOptionen.includes(id)) ? "richtig" : "falsch";
+      }
       zaehler[zustand]++;
       feedback.className = `feedback ${zustand}`;
       feedback.hidden = false;
@@ -169,7 +226,16 @@
     });
   }
 
-  formular.addEventListener("change", auswertungVerbergen);
+  formular.addEventListener("change", (ereignis) => {
+    ergebnis.hidden = true;
+    const betroffeneGruppe = ereignis.target.closest("fieldset");
+    const eintrag = rueckmeldungen.find(({ gruppe }) => gruppe === betroffeneGruppe);
+    if (eintrag) {
+      eintrag.feedback.hidden = true;
+      eintrag.feedback.replaceChildren();
+    }
+  });
+
   formular.addEventListener("reset", () => {
     auswertungVerbergen();
     formular.querySelectorAll("details").forEach((details) => { details.open = false; });

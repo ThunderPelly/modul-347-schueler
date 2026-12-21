@@ -1,0 +1,66 @@
+{
+  "titel": "LE 04 – Selbsttest: Eigene Images mit Dockerfile",
+  "fragen": [
+    {
+      "id": "run-vs-cmd",
+      "typ": "single",
+      "text": "Worin unterscheiden sich RUN und CMD in einem Dockerfile?",
+      "optionen": [
+        { "id": "a", "text": "RUN und CMD sind gleichwertig; CMD ist nur die ältere Schreibweise." },
+        { "id": "b", "text": "RUN wird beim Bauen des Images ausgeführt, CMD beim Starten eines Containers." },
+        { "id": "c", "text": "RUN startet den Container, CMD installiert Pakete im Image." }
+      ],
+      "loesungBase64": "WyJiIl0=",
+      "erklaerung": "RUN-Befehle laufen während docker build, und ihr Ergebnis wird Teil des Images. CMD legt fest, was bei jedem docker run gestartet wird.",
+      "tipp": "Überlege, wann Pakete installiert werden müssen und wann die Anwendung laufen soll."
+    },
+    {
+      "id": "expose",
+      "typ": "single",
+      "text": "Ein Dockerfile enthält EXPOSE 8000. Was gilt?",
+      "optionen": [
+        { "id": "a", "text": "Die Anwendung ist damit automatisch unter http://localhost:8000 erreichbar." },
+        { "id": "b", "text": "Der Container darf nur noch über Port 8000 kommunizieren." },
+        { "id": "c", "text": "EXPOSE dokumentiert den Port der Anwendung; für den Zugriff vom Host braucht es weiterhin -p." }
+      ],
+      "loesungBase64": "WyJjIl0=",
+      "erklaerung": "EXPOSE ist eine Dokumentation im Image. Erst das Port-Mapping mit -p Host-Port:Container-Port macht den Dienst vom Host aus erreichbar.",
+      "tipp": "Denke an das Port-Mapping aus LE 02."
+    },
+    {
+      "id": "build-cache",
+      "typ": "single",
+      "text": "Warum kopiert man oft zuerst nur die Datei mit den Abhängigkeiten, installiert sie und kopiert erst danach den restlichen Code?",
+      "optionen": [
+        { "id": "a", "text": "Damit die Installation der Abhängigkeiten aus dem Cache kommt, wenn sich nur der Code ändert." },
+        { "id": "b", "text": "Weil Docker sonst die Abhängigkeiten nicht findet." },
+        { "id": "c", "text": "Weil COPY . . erst nach einem RUN-Befehl erlaubt ist." }
+      ],
+      "loesungBase64": "WyJhIl0=",
+      "erklaerung": "Ändert sich eine Schicht, werden alle folgenden neu gebaut. Steht der häufig geänderte Code weiter unten, bleibt die langsame Installation im Cache.",
+      "tipp": "Was ändert sich häufiger: die Liste der Abhängigkeiten oder der eigene Code?"
+    },
+    {
+      "id": "dockerignore",
+      "typ": "multiple",
+      "text": "Welche Einträge gehören typischerweise in eine .dockerignore? (Mehrere Antworten möglich)",
+      "optionen": [
+        { "id": "a", "text": ".env mit Zugangsdaten" },
+        { "id": "b", "text": "Lokale Zwischendateien wie __pycache__/ oder node_modules/" },
+        { "id": "c", "text": "Die Datei mit den Abhängigkeiten, z. B. requirements.txt" },
+        { "id": "d", "text": "README.md, wenn es zur Laufzeit nicht gebraucht wird" }
+      ],
+      "loesungBase64": "WyJhIiwiYiIsImQiXQ==",
+      "erklaerung": "Zugangsdaten, lokale Zwischendateien und unnötige Dokumentation gehören nicht ins Image. Die Abhängigkeitsdatei wird für die Installation im Image gebraucht.",
+      "tipp": "Was braucht der Build, und was sollte niemals in einem Image landen?"
+    },
+    {
+      "id": "lueckentext-from",
+      "typ": "text",
+      "text": "Ergänze: Die Anweisung, die das Basis-Image festlegt und am Anfang jedes Dockerfile steht, heisst ______.",
+      "loesungBase64": "WyJGUk9NIl0=",
+      "erklaerung": "FROM legt fest, auf welchem Image das eigene Image aufbaut, z. B. FROM python:3.12-slim.",
+      "tipp": "Das englische Wort bedeutet «von» oder «aus»."
+    }
+  ]
+}

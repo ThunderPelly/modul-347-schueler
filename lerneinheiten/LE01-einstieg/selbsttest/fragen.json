@@ -6,39 +6,60 @@
       "typ": "single",
       "text": "Wie unterscheiden sich Container und virtuelle Maschinen beim Betriebssystemkern?",
       "optionen": [
-        { "id": "a", "text": "Jeder Container benötigt immer einen eigenen Gastkern." },
-        { "id": "b", "text": "Container teilen den Kern ihres Hosts; eine VM hat normalerweise einen eigenen Gastkern." },
-        { "id": "c", "text": "VMs und Container haben grundsätzlich keinen Betriebssystemkern." }
+        { "id": "a", "text": "Container teilen den Kern des Hosts; eine VM hat normalerweise einen eigenen Gastkern." },
+        { "id": "b", "text": "Container starten für jede Anwendung einen minimalen eigenen Linux-Kern." },
+        { "id": "c", "text": "VMs teilen den Kern des Hosts, während Container direkt auf der Hardware laufen." }
       ],
-      "loesungBase64": "WyJiIl0=",
-      "erklaerung": "Container nutzen den Kern ihres Hosts. Eine VM führt dagegen normalerweise ein Gastbetriebssystem mit eigenem Kern aus.",
-      "tipp": "Überlege, ob ein Gastbetriebssystem innerhalb der jeweiligen Umgebung benötigt wird."
+      "loesungBase64": "WyJhIl0=",
+      "erklaerung": "Container nutzen den Kern ihres Hosts mit. Eine VM führt dagegen normalerweise ein vollständiges Gastbetriebssystem mit eigenem Kern aus.",
+      "tipp": "Überlege, welche Umgebung ein vollständiges Gastbetriebssystem mitbringt."
     },
     {
       "id": "betrieb-und-sicherheit",
       "typ": "single",
       "text": "Welche Aussage über Ressourcen und Sicherheit trifft zu?",
       "optionen": [
-        { "id": "a", "text": "Container sind immer sicher und müssen nicht aktualisiert werden." },
+        { "id": "a", "text": "Da Container isoliert laufen, sind Sicherheitsupdates im Container-Image überflüssig." },
         { "id": "b", "text": "Container haben häufig weniger Overhead; beide Ansätze müssen abgesichert und gepflegt werden." },
-        { "id": "c", "text": "Virtuelle Maschinen benötigen grundsätzlich keine Ressourcen für ihr Gastbetriebssystem." }
+        { "id": "c", "text": "VMs benötigen zwar mehr Speicher, brauchen dafür aber keine Updates des Gastbetriebssystems." }
       ],
       "loesungBase64": "WyJiIl0=",
-      "erklaerung": "Container benötigen häufig weniger zusätzliche Ressourcen, aber das hängt vom Einsatz ab. Sowohl Container- als auch VM-Umgebungen müssen gepflegt und abgesichert werden.",
-      "tipp": "Achte auf Wörter wie «immer» und «grundsätzlich»."
+      "erklaerung": "Container benötigen häufig weniger zusätzliche Ressourcen, aber das hängt vom Einsatz ab. Sowohl Container- als auch VM-Umgebungen müssen regelmässig gepflegt und abgesichert werden.",
+      "tipp": "Prüfe, ob Isolation vor veralteter Software oder Sicherheitslücken schützt."
     },
     {
       "id": "anforderungen",
       "typ": "single",
-      "text": "Ein Team verlangt, dass gespeicherte Anfragen nach einem Neustart noch vorhanden sind. Was ist das?",
+      "text": "Ein Team verlangt, dass gespeicherte Anfragen nach einem Neustart noch vorhanden sind. Wie ordnest du diese Vorgabe ein?",
       "optionen": [
-        { "id": "a", "text": "Ein bereits festgelegtes Budget." },
-        { "id": "b", "text": "Der Nachweis, dass Container immer sicher sind." },
-        { "id": "c", "text": "Eine Anforderung an die Datenhaltung des Dienstes." }
+        { "id": "a", "text": "Als funktionale Anforderung an die Benutzeroberfläche." },
+        { "id": "b", "text": "Als bereits getroffene Entscheidung für eine virtuelle Maschine." },
+        { "id": "c", "text": "Als betriebliche bzw. Qualitätsanforderung an die Datenhaltung." }
       ],
       "loesungBase64": "WyJjIl0=",
-      "erklaerung": "Die Vorgabe beschreibt eine Anforderung an die Datenhaltung. Welche technische Lösung geeignet ist, muss separat geklärt werden.",
-      "tipp": "Frage dich, was nach einem Neustart mit den Daten geschehen soll."
+      "erklaerung": "Die Vorgabe beschreibt eine Qualitäts- bzw. Betriebsanforderung an die Datenhaltung (Persistenz). Welche technische Lösung geeignet ist, wird erst später entschieden.",
+      "tipp": "Unterscheide zwischen dem, was der Dienst leisten muss, und der späteren technischen Umsetzung."
+    },
+    {
+      "id": "einsatz-beurteilen",
+      "typ": "single",
+      "text": "Auf einem Linux-Host soll eine Anwendung betrieben werden, die zwingend einen Windows-Kern voraussetzt. Was ist naheliegend?",
+      "optionen": [
+        { "id": "a", "text": "Ein klassischer Linux-Container, da Container beliebige Betriebssystemkerne emulieren." },
+        { "id": "b", "text": "Eine virtuelle Maschine mit Windows als Gastbetriebssystem." },
+        { "id": "c", "text": "Ein Container ohne Host-Betriebssystem, da die Anwendung eigene Treiber mitbringt." }
+      ],
+      "loesungBase64": "WyJiIl0=",
+      "erklaerung": "Da Container den Kern des Hosts teilen, läuft auf einem Linux-Host kein nativer Windows-Kern. Eine VM stellt über virtualisierte Hardware ein eigenes Windows-Gastbetriebssystem bereit.",
+      "tipp": "Denke daran, ob ein Container einen anderen Betriebssystemkern als der Host nutzen kann."
+    },
+    {
+      "id": "lueckentext-betriebssystemkern",
+      "typ": "text",
+      "text": "Ergänze: Eine VM hat normalerweise ein eigenes Gastbetriebssystem mit eigenem ______.",
+      "loesungBase64": "WyJCZXRyaWVic3N5c3RlbWtlcm4iLCJLZXJuZWwiXQ==",
+      "erklaerung": "Eine virtuelle Maschine führt normalerweise ein Gastbetriebssystem mit eigenem Betriebssystemkern (Kernel) aus.",
+      "tipp": "Der gesuchte Begriff ist auch als Kernel bekannt."
     }
   ]
 }
