@@ -83,7 +83,7 @@ Ein gutes Betriebsimage ist klein, enthält nur, was zur Laufzeit nötig ist, un
 
 - **Schlankes Basis-Image** mit fester Version, z. B. eine `-slim`- oder `-alpine`-Variante.
 - **Produktionsserver** statt Entwicklungsserver als `CMD`.
-- **Eigener Benutzer:** Mit `RUN useradd …` einen Benutzer anlegen und mit `USER` zu ihm wechseln. Gelingt einem Angreifer der Einbruch in die Anwendung, hat er im Container keine Administratorrechte.
+- **Eigener Benutzer:** Mit `RUN useradd …` einen Benutzer anlegen und mit `USER` zu ihm wechseln. Gelingt einem Angreifer der Einbruch in die Anwendung, hat er im Container keine Administratorrechte. Das ist in der Praxis wichtig, wird an der LB 1 aber nicht verlangt.
 - **Standardwerte für den Betrieb** mit `ENV`, z. B. `ENV APP_ENV=production`. Für die Entwicklung kann man sie beim Start überschreiben.
 
 Den Startbefehl aus `CMD` kannst du beim Start überschreiben, indem du nach dem Image-Namen einen anderen Befehl angibst. So lässt sich dasselbe Image auch für die Entwicklung starten: `docker run … mein-image:2.0 <anderer Befehl>`.

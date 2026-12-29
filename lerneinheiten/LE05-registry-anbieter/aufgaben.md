@@ -11,14 +11,14 @@ nav_order: 2
 Du kannst:
 
 1. Dein eigenes Image mit Labels dokumentieren, in einer Registry veröffentlichen und von dort wieder beziehen.
-2. Registry-Anbieter anhand von Kriterien vergleichen und eine begründete Empfehlung für ein Szenario abgeben.
-3. Für eine Situation begründet entscheiden, ob Docker, Docker Compose, Kubernetes oder ein Managed Container Service passt.
+2. Für eine Situation begründet entscheiden, ob Docker, Docker Compose, Kubernetes oder ein Managed Container Service passt.
+3. Einen Containerdienstleister selbstständig recherchieren und anhand von Kriterien einschätzen, für wen er sich eignet.
 
 ## Voraussetzungen und Material
 
 - Dein Arbeitsordner `support-app` mit `Dockerfile` und `.dockerignore` aus LE 04.
 - [Wiki zu LE 05](./wiki.md), eine laufende Docker-Umgebung und Internetzugang für die Recherche.
-- **Zeitbedarf:** 45 Minuten für die Aufgaben. Die übrige Zeit der beiden Lektionen umfasst Ankommen, Einführung, Besprechung, eine mögliche Pause und Reserven.
+- **Zeitbedarf:** 58 Minuten für die Aufgaben. Die übrige Zeit der beiden Lektionen umfasst Ankommen, Einführung, Besprechung, eine mögliche Pause und Reserven.
 
 ## Aufgabe 1 – Das eigene Image veröffentlichen
 
@@ -47,25 +47,9 @@ Du kannst:
 
 **Zusatz (freiwillig):** Wenn du ein GitHub-Konto hast, veröffentliche das Image zusätzlich in der GitHub Container Registry (`ghcr.io`). Erstelle dafür ein Token mit möglichst wenigen Rechten und melde dich mit `--password-stdin` an. Das Token gehört in keine Datei, kein Repository und keinen Screenshot. Setze das Paket danach auf privat oder lösche es wieder.
 
-## Aufgabe 2 – Registry-Anbieter vergleichen
+## Aufgabe 2 – Orchestrierung einordnen
 
-> **Zeit:** 15 Minuten · **Arbeitsform:** zu zweit
-
-**Ausgangslage:** Die Muster AG, ein KMU mit 40 Mitarbeitenden in Luzern, will die Support-App künftig als Image bereitstellen. Der Quellcode liegt auf GitHub, Images werden später automatisch mit GitHub Actions gebaut. Die Images enthalten keine Personendaten, dürfen aber nicht öffentlich sein. Das Budget ist klein; die IT-Leitung möchte keinen zusätzlichen Server betreiben.
-
-**Auftrag:**
-
-1. Vergleicht **Docker Hub**, **GitHub Container Registry** und **Azure Container Registry** in einer Tabelle anhand von mindestens vier Kriterien aus dem Wiki.
-2. Verwendet für Preise und Kontingente die offiziellen Seiten der Anbieter und notiert das Datum eurer Recherche.
-3. Gebt eine Empfehlung für die Muster AG ab und begründet sie mit mindestens zwei Kriterien. Nennt einen Nachteil eurer Wahl.
-
-> **Erwartetes Ergebnis:** Eine Vergleichstabelle mit mindestens vier Kriterien, eine begründete Empfehlung und ein genannter Nachteil.
-
-> **Selbstkontrolle:** Bezieht sich eure Begründung auf die Anforderungen der Muster AG statt auf allgemeine Aussagen? Sind eure Preisangaben mit Quelle und Datum belegt?
-
-## Aufgabe 3 – Orchestrierung einordnen
-
-> **Zeit:** 10 Minuten · **Arbeitsform:** zu zweit
+> **Zeit:** 8 Minuten · **Arbeitsform:** zu zweit, Besprechung im Plenum
 
 **Auftrag:** Entscheidet für jede Situation, welches Werkzeug am besten passt: **Docker**, **Docker Compose**, **Kubernetes** oder ein **Managed Container Service**. Begründet jede Entscheidung in einem Satz.
 
@@ -78,9 +62,39 @@ Du kannst:
 
 > **Selbstkontrolle:** Habt ihr bei jeder Situation Anzahl Container, Anzahl Server, Lastverhalten und Betriebsaufwand berücksichtigt?
 
+## Aufgabe 3 – Containerdienstleister recherchieren
+
+> **Zeit:** 30 Minuten · **Arbeitsform:** Gruppen à 2–3 Personen
+
+**Ausgangslage:** Wer Container betreiben will, hat viele Dienstleister zur Auswahl. Jede Gruppe untersucht einen Dienstleister und stellt ihn in **LE 07** der Klasse in 3 Minuten vor. Aus allen Präsentationen entsteht eine gemeinsame Vergleichstabelle, die ihr an der LB 1 als Hilfsmittel verwenden dürft.
+
+**Dienstleister** (die Lehrperson teilt zu):
+
+- Docker Hub
+- GitHub (GitHub Container Registry)
+- Microsoft Azure
+- Amazon Web Services (AWS)
+- Google Cloud
+- ein Anbieter mit Sitz in der Schweiz (selbst auswählen und mit der Lehrperson absprechen)
+
+**Auftrag:** Erstellt einen **Steckbrief** (max. 3 Folien oder eine Markdown-Seite) mit folgenden Punkten:
+
+1. **Angebot:** Bietet der Dienstleister eine Registry für Images an? Kann er Container auch ausführen? Wie heissen die Dienste?
+2. **Öffentlich oder privat:** Sind private Images möglich?
+3. **Standort:** In welchen Ländern bzw. Regionen werden die Daten gespeichert? Ist die Schweiz oder die EU wählbar?
+4. **Kosten:** Gibt es ein Gratis-Angebot? Wie wird abgerechnet? Notiert Quelle und Datum.
+5. **Einstieg:** Was braucht man, um zu starten (Konto, Kreditkarte, Werkzeuge)?
+6. **Empfehlung:** Für wen eignet sich der Dienstleister, und für wen nicht? Würdet ihr ihn der Muster AG empfehlen (KMU in Luzern, Images nicht öffentlich, kleines Budget, kein eigener Server)?
+
+Verwendet die offiziellen Seiten der Anbieter als Quelle. Legt den Steckbrief am Ende der Lektion im Abgabekanal der Lehrperson ab.
+
+> **Erwartetes Ergebnis:** Ein Steckbrief mit allen sechs Punkten und Quellen, bereit für eine Präsentation von 3 Minuten in LE 07.
+
+> **Selbstkontrolle:** Könnte eine andere Gruppe allein mit eurem Steckbrief entscheiden, ob der Dienstleister für die Muster AG passt?
+
 ## Abgabe
 
-Halte die Ausgabe von `docker inspect` mit deinen Labels, einen Nachweis aus der Registry (Screenshot oder Ausgabe), die Vergleichstabelle mit Empfehlung und die Zuordnungen aus Aufgabe 3 in einem Dokument fest. Reiche es über den von der Lehrperson bezeichneten Abgabekanal ein; die Lehrperson legt den Termin fest. Achte darauf, dass auf Screenshots keine Tokens sichtbar sind.
+Halte die Ausgabe von `docker inspect` mit deinen Labels, einen Nachweis aus der Registry (Screenshot oder Ausgabe) und die Zuordnungen aus Aufgabe 2 in einem Dokument fest. Der Steckbrief aus Aufgabe 3 wird pro Gruppe abgegeben. Reiche beides über den von der Lehrperson bezeichneten Abgabekanal ein. Achte darauf, dass auf Screenshots keine Tokens sichtbar sind.
 
 ## Selbsttest
 

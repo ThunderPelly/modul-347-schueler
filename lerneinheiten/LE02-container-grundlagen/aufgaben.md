@@ -6,7 +6,7 @@ nav_order: 2
 
 # LE 02 – Container-Grundlagen: Aufgaben
 
-**Zeitbedarf:** ca. 55 Minuten (Aufgabe 1: 15 Min., Aufgabe 2: 25 Min., Aufgabe 3: 15 Min.)  
+**Zeitbedarf:** ca. 45 Minuten (Aufgabe 1: 15 Min., Aufgabe 2: 20 Min., Aufgabe 3: 10 Min.)  
 **Voraussetzungen:** Grundlagen aus LE 01, [Wiki zu LE 02](./wiki.md) sowie eine einsatzbereite Docker-Umgebung (im Terminal prüfbar mit `docker info`).
 
 ## Aufgabe 1 – Bausteine & Image-Namen verstehen (15 Min., zu zweit)
@@ -15,7 +15,7 @@ nav_order: 2
 2. Zerlegt den Image-Namen `ghcr.io/beispiel-org/support-app:2.1-slim` in seine Bestandteile (Registry, Namespace, Repository, Tag).
 3. Erklärt, warum der Tag `latest` in produktiven Umgebungen problematisch sein kann.
 
-## Aufgabe 2 – Webserver starten, prüfen und anpassen (25 Min., einzeln)
+## Aufgabe 2 – Webserver starten, prüfen und anpassen (20 Min., einzeln)
 
 1. Beziehe das offizielle Image `nginx:alpine` mit `docker pull` und prüfe mit `docker images` seine Grösse.
 2. Starte daraus einen Container im Hintergrund namens `mein-web` und leite deinen lokalen Port `8080` auf Port `80` des Containers um.
@@ -28,7 +28,7 @@ nav_order: 2
 
    Verlasse die Shell mit `exit` und lade die Seite im Browser neu.
 
-## Aufgabe 3 – Flüchtigkeit & Aufräumen erleben (15 Min., einzeln)
+## Aufgabe 3 – Flüchtigkeit & Aufräumen erleben (10 Min., einzeln)
 
 1. Stoppe den Container `mein-web` und entferne ihn vollständig.
 2. Starte einen neuen Container `mein-web-2` aus demselben Image `nginx:alpine` auf Port `8080`.

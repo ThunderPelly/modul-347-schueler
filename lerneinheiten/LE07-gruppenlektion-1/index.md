@@ -10,7 +10,7 @@ has_toc: false
 
 > **In Arbeit:** Diese Lerneinheit ist ein Entwurf. Inhalte und Aufgaben werden vor der Lektion ausgebaut und können sich noch ändern.
 
-Teste dein Können unter Prüfungsbedingungen und arbeite deine Lücken danach gezielt auf, allein oder in der Gruppe.
+Teste dein Können unter Prüfungsbedingungen und präsentiere deinen Steckbrief zu einem Containerdienstleister.
 
 - [Aufgaben]({{ '/lerneinheiten/LE07-gruppenlektion-1/aufgaben/' | relative_url }})
 - [Leistungsbeurteilung: Ablauf und Bewertungsraster]({{ '/leistungsbeurteilung/' | relative_url }})

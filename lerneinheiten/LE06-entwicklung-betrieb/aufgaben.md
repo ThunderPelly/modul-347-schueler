@@ -64,8 +64,8 @@ Du kannst:
 2. Passe dein `Dockerfile` für den Betrieb an:
    - `APP_ENV=production` als Standardwert
    - der Produktionsserver aus dem `README.md` der Starter-App als Startbefehl
-   - ein eigener Benutzer ohne Administratorrechte
-   - die Version in deinen Labels auf `2.0`
+   - ein eigener Benutzer ohne Administratorrechte (Vertiefung, nicht Teil der LB 1)
+   - die Version in deinen Labels auf `2.0` (Vertiefung, nicht Teil der LB 1)
 3. Baue das Image als `support-app:2.0` und starte es mit deiner `.env` auf Port `8080`.
 4. Prüfe:
    - Zeigt `docker logs` den Produktionsserver statt des Entwicklungsservers?

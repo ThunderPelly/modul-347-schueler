@@ -19,11 +19,11 @@ Du kannst:
 - Grundkenntnisse: Anwendung, Betriebssystem und Server.
 - [Wiki zu LE 01](./wiki.md), Schreibmaterial oder ein Textdokument.
 - Keine Installation, kein Cloud-Konto und keine persönlichen oder betrieblichen Daten nötig.
-- **Zeitbedarf:** 45 Minuten für die Aufgaben. Die übrige Zeit der beiden Lektionen umfasst Ankommen, Einführung, Besprechung, eine mögliche Pause und Reserven.
+- **Zeitbedarf:** 40 Minuten für die Aufgaben. Die übrige Zeit der beiden Lektionen umfasst Ankommen, Einführung, Besprechung, eine mögliche Pause und Reserven.
 
 ## Aufgabe 1 – Container und VM vergleichen
 
-> **Zeit:** 20 Minuten · **Arbeitsform:** einzeln und anschliessend zu zweit
+> **Zeit:** 15 Minuten · **Arbeitsform:** einzeln und anschliessend zu zweit
 
 **Auftrag:**
 
